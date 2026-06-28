@@ -15,5 +15,4 @@ Attendees | (List team member names)
 
 <hr>
 <h2>Agenda</h2>
-<p>The full Meeting Agenda 01 document is attached below:</p>
-<p><a href="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Meeting_Agenda_Summary_02.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84%20View%20Meeting%20Agenda%2001-Click%20Here-blue?style=for-the-badge" alt="Meeting Agenda 01"></a></p></body></html>
+<p><img src="https://raw.githubusercontent.com/Eva2992/Smart_Schedular/main/resources2/meeting_01.png" alt="Meeting Agenda 01"></p></body></html>
