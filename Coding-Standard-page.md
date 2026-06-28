@@ -1,5 +1,5 @@
 <html><head></head><body><h1>Coding Conventions and Guidelines</h1>
-<h2>Author:</h2>
+<h2></h2>
 <p><em><code></code></em></p>
 <blockquote>
 <p>These coding standards apply to the <strong>JUCSE Scheduling and Routine Management</strong> project.
