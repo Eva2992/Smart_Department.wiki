@@ -17,12 +17,19 @@
 <h2>👥 Team Members</h2>
 
 Name | ID
+
 -- | -- | --
+
 (Md AL-Mizan Akon) | (349)
+
 (Nirob Mondal) | (357)
+
 (Md Najmus Islam Jesan) | ()
+
 (Aung Sing Marma) | ()
+
 (Joyti Pal)  | (391)
+
 (Fateema Binti Taher Eva | (Roll)
 
 
