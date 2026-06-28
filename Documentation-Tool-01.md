@@ -1,6 +1,5 @@
 <html><head></head><body><h1>Documentation Tool: TypeScript (TSDoc)</h1>
-<h2>Author</h2>
-<p><code></code></p>
+
 <hr>
 <h2>Introduction</h2>
 <blockquote>
