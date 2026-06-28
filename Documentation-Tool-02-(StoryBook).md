@@ -1,10 +1,6 @@
 # Documentation Tool: React (Storybook)
 
-## Author
 
-`Your Name (Initials)`
-
----
 
 ## Introduction
 
