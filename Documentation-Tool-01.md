@@ -1,208 +1,349 @@
-<html><head></head><body><h1>Documentation Tool: TypeScript (TSDoc)</h1>
+# 🚀 Project Documentation
 
-<hr>
-<h2>Introduction</h2>
-<blockquote>
-<p><em>What is TSDoc?</em></p>
-</blockquote>
-<p>TSDoc is the official documentation standard for TypeScript code. It defines how to write structured comments in TypeScript so that tools, editors, and documentation generators can all understand them consistently.</p>
-<p>TSDoc comments look similar to JSDoc but are specifically designed for TypeScript projects. They work seamlessly with TypeScript's type system, allowing you to document interfaces, types, functions, and classes — without needing to repeat type information that TypeScript already knows.</p>
-<p>In the <strong>JUCSE Scheduling and Routine Management</strong> project, TSDoc is used to document all TypeScript files including service functions, utility helpers, type definitions, and API interfaces.</p>
-<blockquote>
-<p><em>Basic Syntax:</em></p>
-</blockquote>
-<p>A TSDoc comment always starts with <code>/**</code> and ends with <code>*/</code>.</p>
-<pre><code class="language-ts">/**
- * Fetches the weekly routine for a given semester.
+<p align="center">
+
+# 📚 Project Wiki
+
+**Professional Documentation for the TypeScript Application**
+
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Node](https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.0-blue?style=for-the-badge)
+
+---
+
+> 📖 Welcome to the official project documentation.
+
+This Wiki contains everything you need to understand the architecture, setup, development workflow, API, and deployment of the project.
+
+---
+
+# 🌟 Table of Contents
+
+| Section | Description |
+|---------|-------------|
+| 🏠 Home | Overview |
+| ⚙️ Installation | Setup Instructions |
+| 📁 Project Structure | Folder Organization |
+| 🏗 Architecture | High-Level Design |
+| 📚 API | Documentation |
+| 🧪 Testing | Unit & Integration Tests |
+| 🚀 Deployment | Deployment Guide |
+| 🤝 Contributing | Contribution Guidelines |
+| ❓ FAQ | Frequently Asked Questions |
+
+---
+
+# ✨ Features
+
+- ✅ TypeScript
+- ✅ Modular Architecture
+- ✅ Clean Code
+- ✅ REST APIs
+- ✅ Authentication
+- ✅ Validation
+- ✅ Error Handling
+- ✅ Logging
+- ✅ Documentation
+- ✅ Unit Testing
+
+---
+
+# 🏗 System Architecture
+
+```mermaid
+flowchart TD
+
+Client --> API
+API --> Controller
+Controller --> Service
+Service --> Repository
+Repository --> Database
+
+Service --> Logger
+Service --> Validator
+```
+
+---
+
+# 📁 Project Structure
+
+```text
+project/
+│
+├── src/
+│   ├── controllers/
+│   ├── services/
+│   ├── routes/
+│   ├── middleware/
+│   ├── models/
+│   ├── repositories/
+│   ├── interfaces/
+│   ├── config/
+│   ├── utils/
+│   └── app.ts
+│
+├── tests/
+├── docs/
+├── package.json
+└── tsconfig.json
+```
+
+---
+
+# ⚡ Quick Start
+
+## Clone
+
+```bash
+git clone https://github.com/username/project.git
+```
+
+## Install
+
+```bash
+npm install
+```
+
+## Development
+
+```bash
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+```
+
+## Start
+
+```bash
+npm start
+```
+
+---
+
+# 🔄 Request Flow
+
+```mermaid
+sequenceDiagram
+
+User->>Router: HTTP Request
+Router->>Controller: Route
+Controller->>Service: Business Logic
+Service->>Repository: Database Query
+Repository->>Database: Execute
+Database-->>Repository: Result
+Repository-->>Service: Data
+Service-->>Controller: Response
+Controller-->>User: JSON
+```
+
+---
+
+# 🧩 Components
+
+| Component | Responsibility |
+|------------|---------------|
+| Router | Routes Requests |
+| Controller | Handles HTTP |
+| Service | Business Logic |
+| Repository | Database |
+| Model | Data Representation |
+| Middleware | Authentication & Validation |
+| Config | Environment |
+| Utils | Helper Functions |
+
+---
+
+# 📦 Technologies
+
+| Technology | Purpose |
+|------------|---------|
+| TypeScript | Programming Language |
+| Node.js | Runtime |
+| Express | Web Framework |
+| PostgreSQL | Database |
+| Prisma | ORM |
+| Jest | Testing |
+| ESLint | Linting |
+| Prettier | Formatting |
+
+---
+
+# 📊 Development Workflow
+
+```mermaid
+graph LR
+
+Idea --> Design
+Design --> Development
+Development --> Testing
+Testing --> Review
+Review --> Deployment
+Deployment --> Monitoring
+```
+
+---
+
+# 📚 Coding Standards
+
+✔ Use Interfaces
+
+✔ Avoid Any
+
+✔ Use Dependency Injection
+
+✔ Write Unit Tests
+
+✔ Follow SOLID Principles
+
+✔ Use Async/Await
+
+✔ Document Public APIs
+
+---
+
+# 📖 Documentation Standards
+
+Each function should contain:
+
+```ts
+/**
+ * Creates a new user.
  *
- * @param semesterId - The unique ID of the semester
- * @returns A promise that resolves to an array of schedule slots
+ * @param dto User information
+ * @returns Newly created user
+ * @throws ValidationError
  */
-async function fetchRoutine(semesterId: string): Promise&lt;ScheduleSlot[]&gt; {
-  // implementation
-}
-</code></pre>
-<blockquote>
-<p><em>Common TSDoc Tags:</em></p>
-</blockquote>
+```
 
-Tag | Purpose
--- | --
-@param | Documents a function parameter
-@returns | Documents the return value
-@remarks | Adds extra notes or context
-@example | Shows a usage example
-@throws | Documents errors the function may throw
-@deprecated | Marks something as no longer recommended
-@see | Links to related documentation
-@typeParam | Documents a generic type parameter
+---
+
+# 🧪 Testing
+
+Run all tests
+
+```bash
+npm test
+```
+
+Coverage
+
+```bash
+npm run test:coverage
+```
+
+---
+
+# 🚀 Deployment
+
+```bash
+npm run build
+npm start
+```
+
+---
+
+# 📈 CI/CD Pipeline
+
+```mermaid
+flowchart LR
+
+Push --> GitHub
+GitHub --> Actions
+Actions --> Build
+Build --> Test
+Test --> Deploy
+Deploy --> Production
+```
+
+---
+
+# 🔐 Security
+
+- Environment Variables
+- JWT Authentication
+- Password Hashing
+- Input Validation
+- Rate Limiting
+- HTTPS
+- CORS
+
+---
+
+# 🤝 Contributing
+
+1. Fork
+2. Create Branch
+3. Commit
+4. Push
+5. Open Pull Request
+
+---
+
+# 📝 Wiki Pages
+
+| Page | Purpose |
+|------|---------|
+| Home | Introduction |
+| Installation | Setup |
+| Architecture | System Design |
+| API | Endpoints |
+| Database | Schema |
+| Authentication | Login |
+| Deployment | Production |
+| Contributing | Developers |
+
+---
+
+<details>
+
+<summary>📚 Recommended Reading</summary>
+
+- TypeScript Handbook
+- Clean Code
+- SOLID Principles
+- Design Patterns
+- Node.js Best Practices
+
+</details>
+
+---
+
+<details>
+
+<summary>❓ Frequently Asked Questions</summary>
+
+### Why TypeScript?
+
+Type safety and maintainability.
+
+---
+
+### Why Repository Pattern?
+
+Separates business logic from data access.
+
+---
+
+### How do I run tests?
+
+```bash
+npm test
+```
+
+</details>
+
+---
 
 
-<hr>
-<h2>Installation</h2>
-<blockquote>
-<p><em>How to set up TSDoc in your project?</em></p>
-</blockquote>
-<p><strong>Step 1 — Install TypeScript</strong> (if not already installed):</p>
-<pre><code class="language-bash">npm install --save-dev typescript
-</code></pre>
-<p><strong>Step 2 — Install <code>typedoc</code></strong>, the most popular TSDoc-compatible documentation generator:</p>
-<pre><code class="language-bash">npm install --save-dev typedoc
-</code></pre>
-<p><strong>Step 3 — Add a <code>tsconfig.json</code></strong> if you don't have one:</p>
-<pre><code class="language-bash">npx tsc --init
-</code></pre>
-<p><strong>Step 4 — Add a TypeDoc script</strong> to your <code>package.json</code>:</p>
-<pre><code class="language-json">{
-  "scripts": {
-    "docs": "typedoc --entryPointStrategy expand ./src"
-  }
-}
-</code></pre>
-<hr>
-<h2>Usage</h2>
-<blockquote>
-<p><em>Documenting a function:</em></p>
-</blockquote>
-<pre><code class="language-ts">/**
- * Calculates the total number of teaching hours for a faculty member.
- *
- * @param courses - List of courses assigned to the faculty
- * @returns Total hours per week as a number
- *
- * @example
- * const total = calculateTeachingHours(facultyCourses);
- * console.log(total); // 12
- */
-function calculateTeachingHours(courses: Course[]): number {
-  return courses.reduce((sum, c) =&gt; sum + c.hoursPerWeek, 0);
-}
-</code></pre>
-<blockquote>
-<p><em>Documenting an Interface:</em></p>
-</blockquote>
-<pre><code class="language-ts">/**
- * Represents a single course slot in the weekly routine.
- */
-interface ScheduleSlot {
-  /** Unique identifier of the slot */
-  id: string;
 
-  /** Name of the course (e.g., "CSE-405") */
-  courseName: string;
+<p align="center">
 
-  /** Faculty member assigned to this slot */
-  facultyName: string;
+Made with ❤️ using TypeScript
 
-  /** Room or lab number (e.g., "Lab 3", "Room 201") */
-  room: string;
-
-  /** Time slot string in HH:MM format (e.g., "08:30") */
-  startTime: string;
-
-  /** Day of the week (e.g., "Sunday", "Monday") */
-  day: string;
-}
-</code></pre>
-<blockquote>
-<p><em>Documenting a Class:</em></p>
-</blockquote>
-<pre><code class="language-ts">/**
- * Manages all scheduling operations for a given semester.
- *
- * @remarks
- * This class is the central service used by the Admin Dashboard
- * to create, update, and validate the course routine.
- */
-class ScheduleManager {
-  private semesterId: string;
-
-  /**
-   * Creates a new ScheduleManager instance.
-   * @param semesterId - The semester to manage
-   */
-  constructor(semesterId: string) {
-    this.semesterId = semesterId;
-  }
-
-  /**
-   * Checks whether two schedule slots have a room conflict.
-   *
-   * @param slotA - First slot to compare
-   * @param slotB - Second slot to compare
-   * @returns `true` if both slots share the same room and time
-   *
-   * @example
-   * const conflict = manager.hasConflict(slot1, slot2);
-   * if (conflict) alert("Room conflict detected!");
-   */
-  hasConflict(slotA: ScheduleSlot, slotB: ScheduleSlot): boolean {
-    return slotA.room === slotB.room &amp;&amp; slotA.startTime === slotB.startTime;
-  }
-}
-</code></pre>
-<blockquote>
-<p><em>Generating the documentation:</em></p>
-</blockquote>
-<p>After adding TSDoc comments, run:</p>
-<pre><code class="language-bash">npm run docs
-</code></pre>
-<p>This generates a <code>docs/</code> folder with a full HTML documentation website. Open <code>docs/index.html</code> in your browser to view it.</p>
-<p>One of the biggest benefits of TSDoc is that VS Code shows comments automatically as <strong>hover tooltips</strong> while writing code — without generating any HTML. Simply hover over any function you have documented and the description and parameter info will appear inline.</p>
-<hr>
-<h2>Advantages and Disadvantages</h2>
-<blockquote>
-<p><em>Advantages:</em></p>
-</blockquote>
-<p><strong>Type-Aware Documentation:</strong></p>
-<ul>
-<li>Advantage: TSDoc works hand-in-hand with TypeScript's type system. You never need to repeat <code>@type</code> tags because TypeScript already knows the types — TSDoc focuses only on meaning and intent.</li>
-<li>Why it matters: This keeps your comments lean and focused on what the function <em>does</em>, not what types it already declares.</li>
-</ul>
-<p><strong>IntelliSense in VS Code:</strong></p>
-<ul>
-<li>Advantage: All TSDoc comments appear instantly as hover tooltips in VS Code. Your teammates see documentation without ever opening a browser.</li>
-<li>Why it matters: This speeds up development — no need to look up a separate docs site for every function.</li>
-</ul>
-<p><strong>Automatic HTML Documentation:</strong></p>
-<ul>
-<li>Advantage: TypeDoc generates a full, browsable documentation website from your TSDoc comments with a single command.</li>
-<li>Why it matters: The project always has an up-to-date reference site that can also be shared with non-technical stakeholders.</li>
-</ul>
-<p><strong>Standardized Across the Ecosystem:</strong></p>
-<ul>
-<li>Advantage: TSDoc is supported by TypeScript itself, VS Code, TypeDoc, and other major tools. The same comments power multiple workflows.</li>
-<li>Why it matters: You are not locked into one tool.</li>
-</ul>
-<blockquote>
-<p><em>Disadvantages:</em></p>
-</blockquote>
-<p><strong>Extra Effort to Maintain:</strong></p>
-<ul>
-<li>Disadvantage: Comments must be updated whenever the code changes. An outdated comment is worse than no comment.</li>
-<li>Consideration: Make updating TSDoc comments part of the code review checklist.</li>
-</ul>
-<p><strong>Learning Curve:</strong></p>
-<ul>
-<li>Disadvantage: New team members unfamiliar with TSDoc syntax may find the tag system confusing at first.</li>
-<li>Consideration: Share this wiki page and the official TSDoc reference with all new contributors.</li>
-</ul>
-<p><strong>Redundancy with TypeScript Types:</strong></p>
-<ul>
-<li>Disadvantage: Some information (like parameter types) is already visible from the TypeScript type signature, so comments can feel redundant.</li>
-<li>Consideration: Focus TSDoc on <em>why</em> and <em>what</em> rather than <em>what type</em> — TypeScript handles types, TSDoc handles meaning.</li>
-</ul>
-<p><strong>Generated Output Needs Hosting:</strong></p>
-<ul>
-<li>Disadvantage: The HTML output from TypeDoc needs to be hosted somewhere to be shared with the team.</li>
-<li>Consideration: Configure GitHub Actions to auto-publish the <code>docs/</code> folder to GitHub Pages on every push to main.</li>
-</ul>
-<hr>
-<h2>References</h2>
-<ul>
-<li><a href="https://tsdoc.org/">TSDoc Official Website</a></li>
-<li><a href="https://typedoc.org/">TypeDoc Documentation Generator</a></li>
-<li><a href="https://www.typescriptlang.org/docs/">TypeScript Official Docs</a></li>
-<li><a href="https://code.visualstudio.com/docs/languages/typescript">VS Code TSDoc Support</a></li>
-</ul></body></html># Documentation Tool: TypeScript (TSDoc)
-
+</p>
