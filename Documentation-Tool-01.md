@@ -1,349 +1,229 @@
-# 🚀 Project Documentation
+# 📘 TypeDoc Documentation
 
-<p align="center">
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript)
+![TypeDoc](https://img.shields.io/badge/TypeDoc-Documentation-blue?style=for-the-badge)
 
-# 📚 Project Wiki
-
-**Professional Documentation for the TypeScript Application**
-
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Node](https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=node.js&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-1.0-blue?style=for-the-badge)
+> **TypeDoc** is the de facto documentation generator for TypeScript. It reads your TypeScript source code and JSDoc comments to generate API documentation.
 
 ---
 
-> 📖 Welcome to the official project documentation.
+# 📑 Table of Contents
 
-This Wiki contains everything you need to understand the architecture, setup, development workflow, API, and deployment of the project.
-
----
-
-# 🌟 Table of Contents
-
-| Section | Description |
-|---------|-------------|
-| 🏠 Home | Overview |
-| ⚙️ Installation | Setup Instructions |
-| 📁 Project Structure | Folder Organization |
-| 🏗 Architecture | High-Level Design |
-| 📚 API | Documentation |
-| 🧪 Testing | Unit & Integration Tests |
-| 🚀 Deployment | Deployment Guide |
-| 🤝 Contributing | Contribution Guidelines |
-| ❓ FAQ | Frequently Asked Questions |
+- Overview
+- Installation
+- How TypeDoc Works
+- Project Structure
+- JSDoc
+- Supported Tags
+- Configuration
+- CLI
+- Examples
+- Output
+- Themes
+- Plugins
+- Best Practices
+- Troubleshooting
 
 ---
 
-# ✨ Features
-
-- ✅ TypeScript
-- ✅ Modular Architecture
-- ✅ Clean Code
-- ✅ REST APIs
-- ✅ Authentication
-- ✅ Validation
-- ✅ Error Handling
-- ✅ Logging
-- ✅ Documentation
-- ✅ Unit Testing
-
----
-
-# 🏗 System Architecture
-
-```mermaid
-flowchart TD
-
-Client --> API
-API --> Controller
-Controller --> Service
-Service --> Repository
-Repository --> Database
-
-Service --> Logger
-Service --> Validator
-```
-
----
-
-# 📁 Project Structure
-
-```text
-project/
-│
-├── src/
-│   ├── controllers/
-│   ├── services/
-│   ├── routes/
-│   ├── middleware/
-│   ├── models/
-│   ├── repositories/
-│   ├── interfaces/
-│   ├── config/
-│   ├── utils/
-│   └── app.ts
-│
-├── tests/
-├── docs/
-├── package.json
-└── tsconfig.json
-```
-
----
-
-# ⚡ Quick Start
-
-## Clone
-
-```bash
-git clone https://github.com/username/project.git
-```
-
-## Install
-
-```bash
-npm install
-```
-
-## Development
-
-```bash
-npm run dev
-```
-
-## Build
-
-```bash
-npm run build
-```
-
-## Start
-
-```bash
-npm start
-```
-
----
-
-# 🔄 Request Flow
-
-```mermaid
-sequenceDiagram
-
-User->>Router: HTTP Request
-Router->>Controller: Route
-Controller->>Service: Business Logic
-Service->>Repository: Database Query
-Repository->>Database: Execute
-Database-->>Repository: Result
-Repository-->>Service: Data
-Service-->>Controller: Response
-Controller-->>User: JSON
-```
-
----
-
-# 🧩 Components
-
-| Component | Responsibility |
-|------------|---------------|
-| Router | Routes Requests |
-| Controller | Handles HTTP |
-| Service | Business Logic |
-| Repository | Database |
-| Model | Data Representation |
-| Middleware | Authentication & Validation |
-| Config | Environment |
-| Utils | Helper Functions |
-
----
-
-# 📦 Technologies
-
-| Technology | Purpose |
-|------------|---------|
-| TypeScript | Programming Language |
-| Node.js | Runtime |
-| Express | Web Framework |
-| PostgreSQL | Database |
-| Prisma | ORM |
-| Jest | Testing |
-| ESLint | Linting |
-| Prettier | Formatting |
-
----
-
-# 📊 Development Workflow
-
-```mermaid
-graph LR
-
-Idea --> Design
-Design --> Development
-Development --> Testing
-Testing --> Review
-Review --> Deployment
-Deployment --> Monitoring
-```
-
----
-
-# 📚 Coding Standards
-
-✔ Use Interfaces
-
-✔ Avoid Any
-
-✔ Use Dependency Injection
-
-✔ Write Unit Tests
-
-✔ Follow SOLID Principles
-
-✔ Use Async/Await
-
-✔ Document Public APIs
-
----
-
-# 📖 Documentation Standards
-
-Each function should contain:
-
-```ts
-/**
- * Creates a new user.
- *
- * @param dto User information
- * @returns Newly created user
- * @throws ValidationError
- */
-```
-
----
-
-# 🧪 Testing
-
-Run all tests
-
-```bash
-npm test
-```
-
-Coverage
-
-```bash
-npm run test:coverage
-```
-
----
-
-# 🚀 Deployment
-
-```bash
-npm run build
-npm start
-```
-
----
-
-# 📈 CI/CD Pipeline
+# 🚀 Overview
 
 ```mermaid
 flowchart LR
-
-Push --> GitHub
-GitHub --> Actions
-Actions --> Build
-Build --> Test
-Test --> Deploy
-Deploy --> Production
+A[TypeScript Source] --> B[JSDoc Comments]
+B --> C[TypeDoc]
+C --> D[HTML Docs]
+C --> E[JSON Docs]
 ```
 
----
+## Features
 
-# 🔐 Security
-
-- Environment Variables
-- JWT Authentication
-- Password Hashing
-- Input Validation
-- Rate Limiting
-- HTTPS
-- CORS
+| Feature | Description |
+|---|---|
+| API Extraction | Documents exported APIs |
+| JSDoc Support | Reads comments |
+| HTML Output | Beautiful website |
+| JSON Output | Machine-readable docs |
+| Markdown Plugin | Wiki generation |
 
 ---
 
-# 🤝 Contributing
-
-1. Fork
-2. Create Branch
-3. Commit
-4. Push
-5. Open Pull Request
-
----
-
-# 📝 Wiki Pages
-
-| Page | Purpose |
-|------|---------|
-| Home | Introduction |
-| Installation | Setup |
-| Architecture | System Design |
-| API | Endpoints |
-| Database | Schema |
-| Authentication | Login |
-| Deployment | Production |
-| Contributing | Developers |
-
----
-
-<details>
-
-<summary>📚 Recommended Reading</summary>
-
-- TypeScript Handbook
-- Clean Code
-- SOLID Principles
-- Design Patterns
-- Node.js Best Practices
-
-</details>
-
----
-
-<details>
-
-<summary>❓ Frequently Asked Questions</summary>
-
-### Why TypeScript?
-
-Type safety and maintainability.
-
----
-
-### Why Repository Pattern?
-
-Separates business logic from data access.
-
----
-
-### How do I run tests?
+# ⚙ Installation
 
 ```bash
-npm test
+npm install --save-dev typedoc
 ```
+
+Verify:
+
+```bash
+npx typedoc --version
+```
+
+---
+
+# 🧠 How It Works
+
+1. Reads `.ts` files.
+2. Parses exported declarations.
+3. Reads JSDoc comments.
+4. Builds an internal reflection model.
+5. Generates HTML or JSON.
+
+---
+
+# 📁 Typical Structure
+
+```text
+project/
+├── src/
+│   ├── index.ts
+│   ├── utils.ts
+│   └── models.ts
+├── package.json
+├── tsconfig.json
+└── typedoc.json
+```
+
+---
+
+# 📝 JSDoc Basics
+
+```ts
+/**
+ * Adds two numbers.
+ * @param a First number.
+ * @param b Second number.
+ * @returns Sum.
+ * @example
+ * add(2,3)
+ */
+export function add(a:number,b:number){
+    return a+b;
+}
+```
+
+## Common Tags
+
+| Tag | Purpose |
+|---|---|
+| @param | Parameter description |
+| @returns | Return value |
+| @example | Example usage |
+| @remarks | Extra notes |
+| @deprecated | Marks deprecated API |
+| @throws | Exceptions |
+| @see | Related APIs |
+
+---
+
+# ⚙ typedoc.json
+
+```json
+{
+  "entryPoints":["src/index.ts"],
+  "out":"docs",
+  "excludePrivate":true,
+  "excludeProtected":false,
+  "includeVersion":true,
+  "readme":"README.md"
+}
+```
+
+---
+
+# 💻 CLI
+
+```bash
+npx typedoc src/index.ts
+npx typedoc src --out docs
+npx typedoc --json docs.json
+```
+
+Useful options:
+
+| Option | Description |
+|---|---|
+| --out | Output folder |
+| --json | JSON output |
+| --entryPoints | Entry files |
+| --theme | Theme |
+| --plugin | Load plugin |
+| --excludePrivate | Hide private APIs |
+
+---
+
+# 📦 Output
+
+```
+docs/
+├── index.html
+├── modules.html
+├── classes/
+├── interfaces/
+└── assets/
+```
+
+---
+
+# 🎨 Themes
+
+Default theme is included.
+
+Custom themes can override templates and styling.
+
+---
+
+# 🔌 Plugins
+
+Popular plugins:
+
+- typedoc-plugin-markdown
+- typedoc-plugin-missing-exports
+- typedoc-plugin-coverage
+
+---
+
+# 💡 Best Practices
+
+- ✅ Document every exported API.
+- ✅ Include examples.
+- ✅ Keep comments concise.
+- ✅ Prefer `@remarks` for long explanations.
+- ✅ Update docs with code changes.
+
+---
+
+# ❌ Troubleshooting
+
+<details>
+<summary>Nothing is generated</summary>
+
+Check the entry point and ensure the project compiles.
+
+</details>
+
+<details>
+<summary>Comments missing</summary>
+
+Ensure symbols are exported and JSDoc is attached to them.
 
 </details>
 
 ---
 
+# 📊 Workflow
 
+```mermaid
+flowchart TD
+Write[Write TypeScript] --> Comment[Add JSDoc]
+Comment --> Run[Run TypeDoc]
+Run --> HTML[Generate HTML]
+Run --> JSON[Generate JSON]
+```
 
-<p align="center">
+---
 
-Made with ❤️ using TypeScript
+# 🎯 Summary
 
-</p>
+TypeDoc automatically transforms TypeScript source code and JSDoc comments into professional API documentation. By documenting exported APIs, using meaningful JSDoc tags, and maintaining a `typedoc.json` configuration, teams can generate consistent, searchable documentation with minimal effort.
