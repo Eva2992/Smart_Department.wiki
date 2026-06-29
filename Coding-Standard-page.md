@@ -199,7 +199,7 @@ export function getUser(id:number){}
 Explain **why**, not what obvious code does.
 
 ---
-### Namespace vs. Named Imports
+# 📝 Namespace vs. Named Imports
 - **Prefer named imports** for symbols used frequently or with clear standalone names.
 - **Prefer namespace imports** when using many different symbols from a large API.
 ```ts
@@ -219,7 +219,7 @@ import {describe, it, expect} from './testing';
 import * as testing from './testing';
 testing.describe('foo', () => { testing.it('bar', () => { ... }); });
 ```
-### Modules vs. Namespaces
+# 📝 Modules vs. Namespaces
 - Code **must** use ES module imports/exports (`import`/`export`).
 - Code **must not** use the `namespace Foo { }` construct (except to interface with third-party code).
 - Code **must not** use `require()` — use ES6 `import` syntax.
@@ -234,7 +234,7 @@ import {launch} from './rocket';
 ```
  
 ---
-### Exception Handling
+# 📝 Exception Handling
  
 - **Always** use `new Error()` when throwing — not `throw 'string'` or `Error()` without `new`.
 - **Only throw** instances of `Error` or its subclasses (non-Error throws produce no stack trace).
