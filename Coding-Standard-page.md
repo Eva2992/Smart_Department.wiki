@@ -1,132 +1,100 @@
 # 💙 TypeScript Coding Standards
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript)
-![Style Guide](https://img.shields.io/badge/Coding-Standards-success?style=for-the-badge)
-![Reference](https://img.shields.io/badge/Based_on-Google_TS_Style_Guide-blue?style=for-the-badge)
+![Style Guide](https://img.shields.io/badge/Inspired_by-Google_TS_Style_Guide-blue?style=for-the-badge)
 
-> **Purpose:** An original, concise coding standard inspired by the Google TypeScript Style Guide. It summarizes key recommendations in practical language with examples.
+> A concise coding standard inspired by the Google TypeScript Style Guide.
 
 ---
 
-# 📑 Table of Contents
+## 📑 Quick Navigation
 
-- 🎯 Philosophy
-- 📁 Project Organization
-- 🏷 Naming Conventions
+- 🎯 Principles
 - 📦 Imports & Exports
 - 🔤 Variables
 - ⚙️ Functions
-- 🏛 Classes & Interfaces
-- 🧩 Types
-- 💬 Comments & JSDoc
-- 🎨 Formatting
-- 🚫 Do & Don't
+- 🏛️ Classes & Types
+- 📝 Naming
+- 💬 Comments
+- 🚫 Avoid
 - ✅ Checklist
-
----
-
-# 🎯 Philosophy
 
 ```mermaid
 flowchart LR
-A[Readable] --> B[Maintainable]
-B --> C[Consistent]
-C --> D[Reliable]
+Readable --> Consistent --> Maintainable --> Reliable
 ```
-
-Good TypeScript prioritizes:
-
-- ✅ Readability
-- ✅ Simplicity
-- ✅ Strong typing
-- ✅ Consistency
-- ✅ Small reusable modules
 
 ---
 
-# 📁 Project Organization
+# 🎯 Core Principles
 
-```text
-src/
-├── components/
-├── services/
-├── models/
-├── utils/
-├── types/
-└── index.ts
-```
-
-| Rule | Recommendation |
-|------|----------------|
-| Files | One primary responsibility |
-| Modules | Keep focused |
-| Exports | Export only public APIs |
-
----
-
-# 🏷 Naming Conventions
-
-| Item | Style | Example |
-|------|-------|---------|
-| Class | PascalCase | `UserService` |
-| Interface | PascalCase | `UserProfile` |
-| Function | camelCase | `getUser()` |
-| Variable | camelCase | `userName` |
-| Constant | camelCase or UPPER_CASE (shared constants) | `maxRetries` |
-
-✅ Prefer meaningful names.
-
-❌ `a`, `tmp`, `data1`
+- ✅ Prefer readability over cleverness.
+- ✅ Write small, focused modules.
+- ✅ Keep APIs strongly typed.
+- ✅ Be consistent across the project.
 
 ---
 
 # 📦 Imports & Exports
 
+| ✅ Good | ❌ Avoid |
+|---------|---------|
+| Named imports | `require()` |
+| `import type` for types | `namespace` |
+| Named exports | Default exports everywhere |
+
 ```ts
-import { UserService } from "./services/user-service";
+// ✅ Good
+import type { User } from "./types";
+import { UserService } from "./service";
 
-export class UserController {}
+// ❌ Bad
+const svc = require("./service");
 ```
-
-✔ Group imports.
-✔ Remove unused imports.
-✔ Prefer named exports.
 
 ---
 
 # 🔤 Variables
 
+> **Rule:** Prefer `const`. Use `let` only when reassignment is needed.
+
 ```ts
+// ✅ Good
 const apiUrl = "...";
-let counter = 0;
+let retries = 0;
+
+// ❌ Bad
+var count = 0;
+let a = 1, b = 2;
 ```
-
-✅ Prefer `const`.
-
-Use `let` only when reassignment is required.
-
-Avoid `var`.
 
 ---
 
 # ⚙️ Functions
 
-```ts
-function calculateTotal(price:number,tax:number):number{
-  return price+tax;
-}
-```
-
-Guidelines:
-
-- Keep functions small.
+- Keep functions short.
 - One responsibility.
-- Explicit return types for public APIs.
-- Avoid deeply nested logic.
+- Use explicit return types for public APIs.
+
+```ts
+// ✅ Good
+function sum(a:number,b:number):number{
+  return a+b;
+}
+
+// ❌ Bad
+const sum = function(a:any,b:any){ return a+b; };
+```
 
 ---
 
-# 🏛 Classes & Interfaces
+# 🏛️ Classes & Types
+
+| ✅ Prefer | ❌ Avoid |
+|-----------|----------|
+| `interface` for contracts | Overusing `any` |
+| `readonly` fields | Mutable public state |
+| `private` keyword | `#private` |
 
 ```ts
 interface User{
@@ -135,102 +103,88 @@ interface User{
 }
 
 class UserService{
-  getUser():User{
-    return {id:1,name:"Eva"};
-  }
+  private readonly cache = new Map();
 }
 ```
 
-Prefer interfaces for contracts.
-
-Keep classes cohesive.
-
 ---
 
-# 🧩 Type System
+# 📝 Naming
+
+| Element | Style |
+|---------|-------|
+| Classes | PascalCase |
+| Interfaces | PascalCase |
+| Functions | camelCase |
+| Variables | camelCase |
+| Constants | UPPER_CASE (shared constants) |
 
 ```ts
-type Status="active"|"inactive";
+// ✅ Good
+class UserService {}
+const userName = "Eva";
+
+// ❌ Bad
+class user_service {}
+const USERname = "";
 ```
-
-✅ Prefer precise types.
-
-❌ Avoid `any` unless unavoidable.
-
-Use:
-
-- union types
-- literal types
-- generics
-- readonly where appropriate
 
 ---
 
 # 💬 Comments & JSDoc
 
+Use comments to explain **why**, not **what**.
+
 ```ts
 /**
  * Returns a user by ID.
  * @param id User identifier.
- * @returns User object.
  */
+export function getUser(id:number){}
 ```
 
-Document exported APIs.
+---
 
-Comments should explain **why**, not obvious code.
+# 🚫 Avoid
+
+- ❌ `var`
+- ❌ `any` when a better type exists
+- ❌ `==` / `!=`
+- ❌ `require()`
+- ❌ `namespace`
+- ❌ Default exports by default
+- ❌ Throwing strings (`throw "error"`)
 
 ---
 
-# 🎨 Formatting
+# 📊 Good vs Bad
 
-| Rule | Recommendation |
-|------|----------------|
-| Indentation | 2 spaces |
-| Line Length | Keep readable |
-| Quotes | Be consistent |
-| Semicolons | Follow project config |
-| Trailing commas | Prefer when supported |
-
----
-
-# 🚫 Do & Don't
-
-| ✅ Do | ❌ Don't |
-|-------|---------|
-| Use const | Use var |
-| Prefer interfaces | Overuse any |
-| Small functions | Giant functions |
-| Meaningful names | Single-letter names |
-| Strong typing | Ignore compiler warnings |
-
----
-
-# 📊 Workflow
+| ✅ Good Practice | ❌ Bad Practice |
+|-----------------|----------------|
+| `const` | `var` |
+| `===` | `==` |
+| `interface` | `any` |
+| Small functions | Large functions |
+| Named imports | `require()` |
 
 ```mermaid
 flowchart TD
-Write --> TypeCheck
-TypeCheck --> Lint
-Lint --> Review
-Review --> Merge
+Write --> TypeCheck --> Lint --> Review --> Merge
 ```
 
 ---
 
 # ✅ Quick Checklist
 
-- [x] Use `const` by default
-- [x] Prefer explicit types for public APIs
-- [x] Avoid `any`
-- [x] Write JSDoc for exported members
-- [x] Keep modules focused
+- [x] Prefer `const`
 - [x] Use meaningful names
-- [x] Remove dead code
+- [x] Keep functions focused
+- [x] Prefer interfaces
+- [x] Avoid `any`
+- [x] Write JSDoc for exported APIs
+- [x] Use named imports/exports
 - [x] Run formatter and linter
 
 ---
 
-# 📚 Reference
-
-This guide is an original summary inspired by the Google TypeScript Style Guide and is intended as a practical quick-reference rather than a reproduction of the original document.
+> 📚 **Reference:** https://google.github.io/styleguide/tsguide.html
