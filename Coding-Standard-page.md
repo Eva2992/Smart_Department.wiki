@@ -1,507 +1,1895 @@
-<html><head></head><body><h1>Coding Conventions and Guidelines</h1>
-<h2></h2>
-<p><em><code></code></em></p>
+<html><head></head><body><h1>TypeScript Coding Standards</h1>
 <blockquote>
-<p>These coding standards apply to the <strong>JUCSE Scheduling and Routine Management</strong> project.
-All team members must follow these guidelines to ensure consistency, readability, and maintainability across the React codebase.</p>
+<p>Based on the <a href="https://google.github.io/styleguide/tsguide.html">Google TypeScript Style Guide</a>.<br>
+Uses <a href="https://tools.ietf.org/html/rfc2119">RFC 2119</a> terminology: <strong>must</strong> = required, <strong>should/prefer</strong> = recommended, <strong>may</strong> = optional, <strong>avoid</strong> = not recommended.</p>
 </blockquote>
 <hr>
-<h2>1. Naming Conventions</h2>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#1-source-file-basics">Source File Basics</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#2-source-file-structure">Source File Structure</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#3-imports">Imports</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#4-exports">Exports</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#5-language-features--variables">Language Features — Variables</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#6-language-features--arrays--objects">Language Features — Arrays &amp; Objects</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#7-language-features--classes">Language Features — Classes</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#8-language-features--functions">Language Features — Functions</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#9-control-structures">Control Structures</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#10-type-system">Type System</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#11-naming-conventions">Naming Conventions</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#12-comments--documentation">Comments &amp; Documentation</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#13-disallowed-features">Disallowed Features</a></li>
+</ol>
 <hr>
-<h3>1.1 General Rules</h3>
+<h2>1. Source File Basics</h2>
+<h3>Encoding</h3>
 <ul>
-<li>Use <strong>meaningful and descriptive</strong> names.
+<li>Source files <strong>must</strong> be encoded in <strong>UTF-8</strong>.</li>
+</ul>
+<h3>Characters &amp; Escapes</h3>
 <ul>
-<li>❌ Bad: <code>data</code>, <code>temp</code>, <code>myComp</code>, <code>x</code></li>
-<li>✅ Good: <code>scheduleList</code>, <code>facultyCard</code>, <code>routineTable</code></li>
+<li>Use the actual Unicode character (e.g. <code>∞</code>) for non-ASCII printable characters — not hex escapes like <code>\u221e</code>.</li>
+<li>For non-printable characters, use hex or Unicode escapes with an explanatory comment.</li>
+<li>Use named escape sequences (<code>\n</code>, <code>\t</code>, <code>\\</code>, etc.) rather than numeric escapes (<code>\x0a</code>, <code>\u000a</code>).</li>
+<li>Never use legacy octal escapes.</li>
 </ul>
-</li>
-<li>Avoid abbreviations unless widely understood (e.g., <code>id</code>, <code>url</code>, <code>btn</code>).</li>
-<li>Do not use single-letter variable names except for short loop counters (<code>i</code>, <code>j</code>, <code>k</code>).</li>
-<li>Names should tell the reader exactly what the variable holds without needing a comment.</li>
-</ul>
-<hr>
-<h3>1.2 Components</h3>
-<ul>
-<li>Use <strong>PascalCase</strong> for all React component names.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Correct
-function ScheduleCard() { ... }
-function FacultyDashboard() { ... }
-function RoutineTable() { ... }
+<pre><code class="language-ts">// ✅ Good
+const units = 'μs';
+const output = '\ufeff' + content; // byte order mark
 
-// ❌ Wrong
-function schedulecard() { ... }
-function faculty_dashboard() { ... }
-function routinetable() { ... }
-</code></pre>
-<ul>
-<li>File names must match component names exactly:
-<ul>
-<li><code>ScheduleCard.jsx</code></li>
-<li><code>FacultyDashboard.jsx</code></li>
-<li><code>RoutineTable.jsx</code></li>
-</ul>
-</li>
-</ul>
-<hr>
-<h3>1.3 Variables and Functions</h3>
-<ul>
-<li>Use <strong>camelCase</strong> for variables and function names.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Correct
-const courseList = [];
-const isLoading = false;
-const selectedFaculty = null;
-function fetchSchedule() { ... }
-function generateRoutine(semesterId) { ... }
-
-// ❌ Wrong
-const CourseList = [];
-const is_loading = false;
-function FetchSchedule() { ... }
-function Generate_Routine() { ... }
+// ❌ Bad
+const units = '\u03bcs'; // Hard to read, error-prone
 </code></pre>
 <hr>
-<h3>1.4 Constants</h3>
-<ul>
-<li>Use <strong>UPPER_SNAKE_CASE</strong> for constants.</li>
-</ul>
-<pre><code class="language-jsx">const MAX_COURSES_PER_DAY = 5;
-const MAX_PERIODS_PER_WEEK = 18;
-const API_BASE_URL = "https://api.jucse-schedule.com";
-const DEFAULT_SEMESTER = "Spring 2025";
-const DAYS_OF_WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"];
+<h2>2. Source File Structure</h2>
+<p>Files <strong>must</strong> follow this order, with <strong>exactly one blank line</strong> between each present section:</p>
+<ol>
+<li>Copyright / license (if present)</li>
+<li><code>@fileoverview</code> JSDoc (if present)</li>
+<li>Imports</li>
+<li>The file's implementation</li>
+</ol>
+<pre><code class="language-ts">/**
+ * @fileoverview Description of file and its purpose.
+ */
+
+import {Foo} from './foo';
+
+export class MyClass { ... }
 </code></pre>
 <hr>
-<h3>1.5 Props</h3>
-<ul>
-<li>Use <strong>camelCase</strong> for prop names.</li>
-<li>Use descriptive prop names that clearly reflect the data being passed.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Correct
-&lt;ScheduleCard courseName="CSE-405" facultyName="Dr. Rahman" isActive={true} /&gt;
+<h2>3. Imports</h2>
+<h3>Import Types</h3>
 
-// ❌ Wrong
-&lt;ScheduleCard course_name="CSE-405" FacultyName="Dr. Rahman" active={true} /&gt;
+Import type | Example | Use for
+-- | -- | --
+module (namespace) | import * as foo from '...'; | Large APIs with many symbols
+named (destructuring) | import {SomeThing} from '...'; | Preferred for most TypeScript imports
+default | import SomeThing from '...'; | Only when required by external libraries
+side-effect | import '...'; | Loading libraries for side-effects only
+
+
+<hr>
+<h2>Quick Reference Cheatsheet</h2>
+<pre><code class="language-ts">// ✅ Variables
+const x = 5;
+let y = 'mutable';
+
+// ✅ Imports / Exports
+import {Foo} from './foo';
+import * as bar from './bar';
+export class MyClass { }
+export const MY_CONST = 42;
+
+// ✅ Classes
+class Service {
+  private readonly items: string[] = [];
+  constructor(private readonly dep: Dep) {}
+  get count() { return this.items.length; } // pure getter
+}
+
+// ✅ Functions
+function compute(a: number, b: number): number { return a + b; }
+const doubled = arr.map(n =&gt; n * 2);
+
+// ✅ Types
+interface User { name: string; age?: number; }
+const user: User = { name: 'Alice' };
+const val: unknown = getVal(); // unknown over any
+
+// ✅ Control flow
+for (const item of list) { ... }
+for (const [k, v] of Object.entries(obj)) { ... }
+if (foo === 'bar') { ... }
+throw new Error('message');
+
+// ✅ Naming
+class UserService { }          // UpperCamelCase
+const userName = 'alice';      // lowerCamelCase
+const MAX_SIZE = 100;          // CONSTANT_CASE
 </code></pre>
 <hr>
-<h3>1.6 Boolean Variables</h3>
-<ul>
-<li>Prefix boolean variables with <code>is</code>, <code>has</code>, <code>can</code>, or <code>should</code>.</li>
-</ul>
-<pre><code class="language-jsx">const isLoggedIn = true;
-const hasConflict = false;
-const canEdit = userRole === "admin";
-const shouldShowWarning = conflictCount &gt; 0;
-</code></pre>
-<hr>
-<h3>1.7 Event Handlers</h3>
-<ul>
-<li>Prefix event handler functions with <code>handle</code>.</li>
-<li>For callback props passed to children, use the <code>on</code> prefix.</li>
-</ul>
-<pre><code class="language-jsx">// Defining handlers
-function handleSubmit(e) { ... }
-function handleCourseSelect(courseId) { ... }
-function handleDeleteRoutine(routineId) { ... }
+<p><em>For the full specification, see the <a href="https://google.github.io/styleguide/tsguide.html">Google TypeScript Style Guide</a>.</em></p></body></html># TypeScript Coding Standards
 
-// Passing as props — use "on" prefix
-&lt;RoutineForm
-  onSubmit={handleSubmit}
-  onCancel={handleCancel}
-  onCourseSelect={handleCourseSelect}
-/&gt;
-</code></pre>
-<hr>
-<h3>1.8 Custom Hooks</h3>
-<ul>
-<li>Custom hooks must always start with <code>use</code>.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Correct
-useSchedule.js
-useFacultyList.js
-useConflictDetector.js
+> Based on the [[Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html)](https://google.github.io/styleguide/tsguide.html).  
+> Uses [[RFC 2119](https://tools.ietf.org/html/rfc2119)](https://tools.ietf.org/html/rfc2119) terminology: **must** = required, **should/prefer** = recommended, **may** = optional, **avoid** = not recommended.
 
-// ❌ Wrong
-scheduleHook.js
-fetchFaculty.js
-</code></pre>
-<hr>
-<h2>2. File and Folder Structure</h2>
-<hr>
-<pre><code>src/
-├── components/         # Reusable UI components
-│   ├── ScheduleCard/
-│   │   ├── ScheduleCard.jsx
-│   │   └── ScheduleCard.css
-│   ├── Navbar/
-│   │   ├── Navbar.jsx
-│   │   └── Navbar.css
-│   └── RoutineTable/
-│       ├── RoutineTable.jsx
-│       └── RoutineTable.css
-├── pages/              # Route-level page components
-│   ├── Home.jsx
-│   ├── AdminDashboard.jsx
-│   ├── FacultyView.jsx
-│   └── RoutineManagement.jsx
-├── hooks/              # Custom React hooks
-│   ├── useSchedule.js
-│   └── useFacultyList.js
-├── context/            # React Context providers
-│   └── AuthContext.jsx
-├── services/           # API call functions
-│   ├── scheduleService.js
-│   └── facultyService.js
-├── utils/              # Helper/utility functions
-│   ├── formatTime.js
-│   └── detectConflict.js
-├── constants/          # App-wide constants
-│   └── config.js
-└── assets/             # Images, icons, fonts
-</code></pre>
-<ul>
-<li>Each component lives in its <strong>own folder</strong> with its JSX and CSS file.</li>
-<li>Never put API logic inside a component — always use <code>services/</code>.</li>
-<li>Never put utility logic inside a component — always use <code>utils/</code>.</li>
-</ul>
-<hr>
-<h2>3. Component Structure</h2>
-<hr>
-<p>Follow this standard internal ordering for every component:</p>
-<pre><code class="language-jsx">// 1. Imports
-import React, { useState, useEffect } from "react";
-import "./ScheduleCard.css";
+---
 
-// 2. Component definition
-function ScheduleCard({ courseName, facultyName, room, time }) {
+## Table of Contents
 
-  // 3. State declarations
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+1. [[Source File Basics](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#1-source-file-basics)](#1-source-file-basics)
+2. [[Source File Structure](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#2-source-file-structure)](#2-source-file-structure)
+3. [[Imports](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#3-imports)](#3-imports)
+4. [[Exports](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#4-exports)](#4-exports)
+5. [[Language Features — Variables](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#5-language-features--variables)](#5-language-features--variables)
+6. [[Language Features — Arrays & Objects](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#6-language-features--arrays--objects)](#6-language-features--arrays--objects)
+7. [[Language Features — Classes](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#7-language-features--classes)](#7-language-features--classes)
+8. [[Language Features — Functions](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#8-language-features--functions)](#8-language-features--functions)
+9. [[Control Structures](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#9-control-structures)](#9-control-structures)
+10. [[Type System](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#10-type-system)](#10-type-system)
+11. [[Naming Conventions](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#11-naming-conventions)](#11-naming-conventions)
+12. [[Comments & Documentation](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#12-comments--documentation)](#12-comments--documentation)
+13. [[Disallowed Features](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#13-disallowed-features)](#13-disallowed-features)
 
-  // 4. Effects
-  useEffect(() =&gt; {
-    // side effect logic here
-  }, []);
+---
 
-  // 5. Handler functions
-  function handleToggle() {
-    setIsExpanded(!isExpanded);
+## 1. Source File Basics
+
+### Encoding
+- Source files **must** be encoded in **UTF-8**.
+
+### Characters & Escapes
+- Use the actual Unicode character (e.g. `∞`) for non-ASCII printable characters — not hex escapes like `\u221e`.
+- For non-printable characters, use hex or Unicode escapes with an explanatory comment.
+- Use named escape sequences (`\n`, `\t`, `\\`, etc.) rather than numeric escapes (`\x0a`, `\u000a`).
+- Never use legacy octal escapes.
+
+```ts
+// ✅ Good
+const units = 'μs';
+const output = '\ufeff' + content; // byte order mark
+
+// ❌ Bad
+const units = '\u03bcs'; // Hard to read, error-prone
+```
+
+---
+
+## 2. Source File Structure
+
+Files **must** follow this order, with **exactly one blank line** between each present section:
+
+1. Copyright / license (if present)
+2. `@fileoverview` JSDoc (if present)
+3. Imports
+4. The file's implementation
+
+```ts
+/**
+ * @fileoverview Description of file and its purpose.
+ */
+
+import {Foo} from './foo';
+
+export class MyClass { ... }
+```
+
+---
+
+## 3. Imports
+
+### Import Types
+
+| Import type | Example | Use for |
+|---|---|---|
+| **module** (namespace) | `import * as foo from '...';` | Large APIs with many symbols |
+| **named** (destructuring) | `import {SomeThing} from '...';` | Preferred for most TypeScript imports |
+| **default** | `import SomeThing from '...';` | Only when required by external libraries |
+| **side-effect** | `import '...';` | Loading libraries for side-effects only |
+
+### Import Paths
+- **Must** use paths (relative or rooted) to import other TypeScript files.
+- **Should** use relative imports (`./foo`) for files within the same project — makes the project portable.
+- Avoid deep parent traversal (`../../../`) as it obscures structure.
+
+```ts
+// ✅ Good
+import {Symbol1} from 'path/from/root';
+import {Symbol2} from '../parent/file';
+import {Symbol3} from './sibling';
+```
+
+### Namespace vs. Named Imports
+- **Prefer named imports** for symbols used frequently or with clear standalone names.
+- **Prefer namespace imports** when using many different symbols from a large API.
+
+```ts
+// ✅ Good — namespace import for large API
+import * as tableview from './tableview';
+let item: tableview.Item | undefined;
+
+// ❌ Bad — long aliased named imports for the same thing
+import {Item as TableviewItem, Header as TableviewHeader} from './tableview';
+```
+
+```ts
+// ✅ Good — named imports for well-known test helpers
+import {describe, it, expect} from './testing';
+
+// ❌ Bad — namespace adds noise for common functions
+import * as testing from './testing';
+testing.describe('foo', () => { testing.it('bar', () => { ... }); });
+```
+
+### Import/Export Type
+- Use `import type {...}` when the imported symbol is only used as a type.
+- Use `export type` when re-exporting a type.
+
+```ts
+import type {Foo} from './foo';   // type-only
+import {Bar} from './foo';         // value
+
+export type {AnInterface} from './foo';
+```
+
+### Modules vs. Namespaces
+- Code **must** use ES module imports/exports (`import`/`export`).
+- Code **must not** use the `namespace Foo { }` construct (except to interface with third-party code).
+- Code **must not** use `require()` — use ES6 `import` syntax.
+
+```ts
+// ❌ Bad
+namespace Rocket { function launch() { ... } }
+/// <reference path="..."/>
+import x = require('mydep');
+
+// ✅ Good
+import {launch} from './rocket';
+```
+
+---
+
+## 4. Exports
+
+### Always Use Named Exports
+
+```ts
+// ✅ Good
+export class Foo { ... }
+export const FOO = 1;
+export function bar() { return 1; }
+
+// ❌ Bad — default exports have no canonical name
+export default class Foo { ... }
+```
+
+**Why no defaults?** Default exports allow any import name (`import Foo from './bar'` and `import Bar from './bar'` are both legal), making central maintenance harder and errors less visible.
+
+### Export Rules
+
+- **Do not** use `export let` — mutable exports are hard to reason about and behave inconsistently with re-exports.
+- **Do not** create container classes with static methods/properties just for namespacing — export individual constants and functions instead.
+- Only export symbols that are used outside the module. Minimize exported API surface.
+
+```ts
+// ❌ Bad — mutable export
+export let foo = 3;
+
+// ✅ Good — use an explicit getter for mutable state
+let foo = 3;
+export function getFoo() { return foo; }
+
+// ❌ Bad — container class as namespace
+export class Container {
+  static FOO = 1;
+  static bar() { return 1; }
+}
+
+// ✅ Good — individual exports
+export const FOO = 1;
+export function bar() { return 1; }
+```
+
+---
+
+## 5. Language Features — Variables
+
+### Use `const` and `let`, Never `var`
+
+- **Always** use `const` or `let`.
+- **Default to `const`** — use `let` only when the variable needs to be reassigned.
+- **Never** use `var` — it is function-scoped and causes subtle bugs.
+- Declare **one variable per declaration** — no `let a = 1, b = 2;`.
+- Variables **must not** be used before their declaration.
+
+```ts
+// ✅ Good
+const foo = otherValue;  // Never changes
+let bar = someValue;     // Will be reassigned later
+
+// ❌ Bad
+var foo = someValue;     // Function-scoped, avoid
+let a = 1, b = 2;        // Multiple declarations
+```
+
+---
+
+## 6. Language Features — Arrays & Objects
+
+### Arrays
+
+- **Do not** use the `Array()` constructor — its behavior is inconsistent (`new Array(2)` vs `new Array(2, 3)`).
+- Use bracket notation `[]` to initialize arrays.
+- **Do not** define non-numeric properties on arrays — use a `Map` or `Object` instead.
+- When using spread (`[...foo]`), only spread iterables. Never spread `null`, `undefined`, or primitives.
+
+```ts
+// ✅ Good
+const a = [2];
+const b = [2, 3];
+const c = [...foo, 6, 7];
+
+// ❌ Bad
+const a = new Array(2);    // [undefined, undefined]
+const b = new Array(2, 3); // [2, 3] — confusing inconsistency
+```
+
+### Array Destructuring
+
+```ts
+const [a, b, c, ...rest] = generateResults();
+let [, b,, d] = someArray; // Omit unused elements
+
+// ✅ Good — default values on left-hand side
+function destructured([a = 4, b = 2] = []) { ... }
+
+// ❌ Bad
+function badDestructuring([a, b] = [4, 2]) { ... }
+```
+
+### Objects
+
+- **Do not** use the `Object()` constructor — use object literals `{}` instead.
+- **Do not** use unfiltered `for (... in ...)` — it includes prototype chain properties.
+- When using spread (`{...bar}`), only spread objects. Never spread arrays, `null`, `undefined`, or primitives.
+
+```ts
+// ✅ Good — safe object iteration
+for (const x of Object.keys(someObj)) { ... }
+for (const [key, value] of Object.entries(someObj)) { ... }
+
+// ❌ Bad — iterates prototype chain
+for (const x in someObj) { ... }
+```
+
+### Object Destructuring
+
+Keep destructured function parameters simple — one level, unquoted shorthand properties. Default values go on the left-hand side.
+
+```ts
+// ✅ Good
+function f({num, str = 'default'}: Options = {}) {}
+
+// ❌ Bad — too deeply nested
+function f({x: {num, str}}: {x: Options}) {}
+```
+
+---
+
+## 7. Language Features — Classes
+
+### Class Declarations & Methods
+
+- Class declarations **must not** end with a semicolon.
+- Class method declarations **must not** be separated by semicolons.
+- Separate methods from surrounding code with a single blank line.
+
+```ts
+// ✅ Good
+class Foo {
+  doThing() {
+    console.log('A');
   }
 
-  function handleEdit() {
-    // edit logic here
+  getOtherThing(): number {
+    return 4;
+  }
+}
+```
+
+### Constructors
+
+- Constructor calls **must** use parentheses, even with no arguments: `new Foo()` not `new Foo`.
+- Omit empty constructors — ES2015 provides a default. But keep constructors with parameter properties, visibility modifiers, or decorators.
+- Separate the constructor from surrounding code with a single blank line above and below.
+
+### Class Members
+
+| Rule | Detail |
+|---|---|
+| **No `#private` fields** | Use TypeScript's `private` keyword instead |
+| **Use `readonly`** | Mark properties never reassigned outside the constructor |
+| **Use parameter properties** | `constructor(private readonly bar: Bar) {}` instead of plumbing in constructor body |
+| **Initialize fields at declaration** | Avoids needing a constructor at all |
+| **No `public` modifier** | Symbols are public by default; omit unless needed for non-readonly parameter properties |
+| **No `this` in static methods** | Surprising and encourages anti-patterns |
+
+```ts
+// ✅ Good
+class Foo {
+  private readonly userList: string[] = [];
+  constructor(private readonly barService: BarService) {}
+}
+
+// ❌ Bad
+class Clazz {
+  #ident = 1;             // Private identifier — use `private` keyword
+}
+class Foo {
+  public bar = new Bar(); // `public` is redundant
+}
+```
+
+### Visibility
+
+- Limit symbol visibility as much as possible.
+- Never use `obj['foo']` to bypass TypeScript's visibility.
+- Properties used from outside the class lexical scope (e.g. Angular templates) must be `protected` or `public`, not `private`.
+
+### Getters and Setters
+
+- Getter methods **must** be pure functions — no side effects, no observable state change.
+- Do not define accessors using `Object.defineProperty`.
+- Do not create "pass-through" accessors — make the property `public` or `readonly` instead.
+
+```ts
+// ✅ Good
+class Foo {
+  private wrappedBar = '';
+  get bar() { return this.wrappedBar || 'bar'; }
+  set bar(wrapped: string) { this.wrappedBar = wrapped.trim(); }
+}
+
+// ❌ Bad
+class Foo {
+  nextId = 0;
+  get next() { return this.nextId++; } // Getter changes state!
+}
+```
+
+---
+
+## 8. Language Features — Functions
+
+### Declarations vs. Expressions
+
+- **Prefer function declarations** over arrow functions or expressions for named functions.
+- **Do not** use `function` expressions — use arrow functions instead.
+- **Exception:** Use function expressions only when code must dynamically rebind `this`, or for generators.
+
+```ts
+// ✅ Good — named function
+function foo() { return 42; }
+
+// ✅ Good — arrow for callbacks
+const numbers = ['11', '5'].map((n) => parseInt(n));
+
+// ❌ Bad — function expression
+bar(function() { ... });
+
+// ❌ Bad — passing named function directly as callback (unexpected args)
+const numbers = ['11', '5', '10'].map(parseInt); // > [11, NaN, 2]
+```
+
+### Arrow Functions
+
+- Use **block bodies** `{ }` when the return value is not used (prevents accidental return value leaks).
+- Use **concise bodies** (expression) when the return value is actually used.
+- The `void` operator can ensure an arrow function returns `undefined` when result is unused.
+
+```ts
+// ✅ Good
+myPromise.then(v => { console.log(v); });           // Block body — return unused
+const doubled = arr.map(v => v * 2);                // Concise — return used
+myPromise.then(v => void console.log(v));           // void for explicit undefined
+
+// ❌ Bad
+myPromise.then(v => console.log(v)); // Leaks return value
+```
+
+### `this` and Binding
+
+- **Do not** use `bind()` when installing event handlers — it creates a temporary reference that can't be uninstalled.
+- **Prefer arrow functions** over `f.bind(this)` for capturing `this`.
+- Classes **should not** contain properties initialized to arrow functions (except for event handlers needing stable uninstallable references).
+
+```ts
+// ✅ Good
+class DelayHandler {
+  constructor() {
+    setTimeout(() => { this.patienceTracker(); }, 5000);
+  }
+  private patienceTracker() { this.waitedPatiently = true; }
+}
+
+// ❌ Bad
+document.body.onclick = clickHandler; // `this` is unbound
+window.addEventListener('unload', this.listener.bind(this)); // Can't uninstall
+```
+
+### Parameters
+
+- Use a **rest parameter** instead of `arguments`. Never name a variable `arguments`.
+- Use **spread syntax** instead of `Function.prototype.apply`.
+- Give default initializers to optional parameters; initializers must have no side effects.
+
+```ts
+function variadic(array: string[], ...numbers: number[]) {}
+myFunction(...array, ...iterable);
+
+// ✅ Good
+function process(name: string, ctx: string[] = []) {}
+
+// ❌ Bad
+let counter = 0;
+function newId(index = counter++) {} // Side-effecting initializer
+```
+
+---
+
+## 9. Control Structures
+
+### Blocks
+
+Control flow statements (`if`, `else`, `for`, `do`, `while`) **always** use braced blocks, even for single statements.
+
+```ts
+// ✅ Good
+for (let i = 0; i < x; i++) {
+  doSomethingWith(i);
+}
+
+// ❌ Bad
+for (let i = 0; i < x; i++) doSomethingWith(i);
+
+// Exception: single-line if is allowed
+if (x) x.doFoo();
+```
+
+### Equality
+
+**Always** use `===` and `!==`. The double-equality operators cause error-prone type coercion.
+
+```ts
+// ✅ Good
+if (foo === 'bar') { ... }
+
+// ❌ Bad
+if (foo == 'bar') { ... } // Type coercion
+
+// Exception: comparing to null (covers both null and undefined)
+if (foo == null) { ... }
+```
+
+### Switch Statements
+
+- All `switch` statements **must** have a `default` case (placed last).
+- Non-empty `case` blocks **must not** fall through — use `break`, `return`, or `throw`.
+
+```ts
+// ✅ Good
+switch (x) {
+  case Y:
+    doSomething();
+    break;
+  default:
+    // nothing to do
+}
+```
+
+### Iteration
+
+Prefer `for...of` for arrays. Use `Object.keys()` / `Object.values()` / `Object.entries()` for objects.
+
+```ts
+// ✅ Good
+for (const x of someArr) { ... }
+for (const [key, value] of Object.entries(someObj)) { ... }
+
+// ❌ Bad
+for (const x in someArray) { ... } // x is the INDEX (as string), not the value!
+```
+
+### Exception Handling
+
+- **Always** use `new Error()` when throwing — not `throw 'string'` or `Error()` without `new`.
+- **Only throw** instances of `Error` or its subclasses (non-Error throws produce no stack trace).
+- Empty catch blocks **must** include a comment explaining why no action is taken.
+- Keep try blocks focused — move non-throwable code outside the try block.
+
+```ts
+// ✅ Good
+throw new Error('Something went wrong.');
+class MyError extends Error {}
+throw new MyError('custom error');
+
+// ❌ Bad
+throw 'oh noes!';   // No stack trace
+throw Error('...');  // Inconsistent with how objects are instantiated
+```
+
+### Type & Non-Nullability Assertions
+
+Avoid `x as Foo` and `y!` without an explicit reason. Prefer runtime checks.
+
+```ts
+// ✅ Good — runtime check
+if (x instanceof Foo) { x.foo(); }
+if (y) { y.bar(); }
+
+// Acceptable when reason is clear
+// x is a Foo, because ...
+(x as Foo).foo();
+```
+
+- Always use `as` syntax for type assertions (not angle brackets `<Foo>x`).
+- For double assertions, use `unknown` as the intermediate type (not `any` or `{}`).
+- Use type annotations (`: Foo`) on object literals, not type assertions (`as Foo`).
+
+---
+
+## 10. Type System
+
+### Type Inference
+
+Rely on TypeScript's type inference for trivially inferred types. Add annotations for complex expressions.
+
+```ts
+// ✅ Good — inferred
+const x = 15;
+const flag = true;
+
+// ✅ Good — annotation adds clarity for complex return
+const value: string[] = await rpc.getSomeValue().transform();
+
+// ✅ Good — explicit generic needed for empty collection
+const x = new Set<string>();
+
+// ❌ Bad — redundant annotations
+const x: boolean = true;
+const x: Set<string> = new Set();
+```
+
+### Interfaces vs. Type Aliases
+
+**Prefer interfaces** over type aliases for object types.
+
+```ts
+// ✅ Good
+interface User {
+  firstName: string;
+  lastName: string;
+}
+
+// ❌ Avoid
+type User = {
+  firstName: string;
+  lastName: string;
+};
+```
+
+### Null & Undefined
+
+- TypeScript supports both `undefined` and `null` — use whichever matches the surrounding API context.
+- **Do not** embed `|null` or `|undefined` in type aliases — add them at the point of use.
+- **Prefer optional `?` fields** over explicit `| undefined` in type signatures.
+- For classes, initialize fields as much as possible; explicitly set optional fields to `undefined`.
+
+```ts
+// ✅ Good
+type CoffeeResponse = Latte | Americano;
+class CoffeeService {
+  getLatte(): CoffeeResponse | undefined { ... }
+}
+
+interface CoffeeOrder {
+  sugarCubes: number;
+  milk?: Whole | LowFat;  // optional preferred
+}
+
+// ❌ Bad
+type CoffeeResponse = Latte | Americano | undefined; // null/undefined in alias
+```
+
+### Avoiding `any`
+
+`any` defeats TypeScript's type safety. Prefer alternatives:
+
+| Instead of `any` | Use |
+|---|---|
+| Unknown external value | `unknown` — forces narrowing before use |
+| Known shape | An interface or inline object type |
+| Generic behavior | A generic type parameter `<T>` |
+| Suppressing errors | `// tslint:disable-next-line:no-any` + a comment explaining why |
+
+```ts
+// ✅ Good — unknown forces safe narrowing
+const val: unknown = getValue();
+if (typeof val === 'string') { console.log(val.toUpperCase()); }
+
+// ❌ Bad — any skips all checks
+const danger: any = getValue();
+danger.whoops(); // Completely unchecked!
+```
+
+### Array Types
+
+Use shorthand syntax for simple types; `Array<T>` for complex types.
+
+```ts
+// ✅ Good
+let a: string[];
+let b: readonly string[];
+let e: Array<{n: number, s: string}>;   // Complex — use Array<T>
+let f: Array<string | number>;           // Union — use Array<T>
+
+// ❌ Bad
+let a: Array<string>;    // Use string[] shorthand
+```
+
+### Wrapper Types
+
+**Never** use the uppercase wrapper types as type annotations or constructors.
+
+```ts
+// ✅ Good
+const s: string = 'hello';
+const b: boolean = false;
+
+// ❌ Bad
+const s = new String('hello'); // Surprising behavior
+const b = new Boolean(false);  // new Boolean(false) === true !
+```
+
+### Structural Types
+
+Use interfaces to define structural types. Declare the type explicitly at the symbol's declaration site.
+
+```ts
+// ✅ Good
+const foo: Foo = { a: 123, b: 'abc' };
+
+// ❌ Bad — errors appear at call site, not declaration
+const badFoo = { a: 123, b: 'abc' };
+```
+
+---
+
+## 11. Naming Conventions
+
+### Casing Rules by Identifier Type
+
+| Style | Used for |
+|---|---|
+| `UpperCamelCase` | class, interface, type, enum, decorator, type parameters |
+| `lowerCamelCase` | variable, parameter, function, method, property, module alias |
+| `CONSTANT_CASE` | global constants, enum values |
+| `snake_case` | file names |
+
+### Descriptive Names
+
+Names **must** be descriptive and clear to a new reader.
+
+```ts
+// ✅ Good
+errorCount          // No abbreviation
+dnsConnectionIndex  // Well-known acronym
+customerId          // Ubiquitous abbreviation
+
+// ❌ Bad
+n                   // Meaningless
+nErr                // Ambiguous
+cstmrId             // Deletes internal letters
+kSecondsPerDay      // Hungarian notation
+customerID          // Wrong camelcase of "ID"
+```
+
+### Specific Rules
+
+- **Do not** use trailing or leading underscores for private properties or methods.
+- **Do not** prefix interfaces with `I` (e.g. `IMyInterface`) — name them for what they represent.
+- **Do not** use the `opt_` prefix for optional parameters.
+- Treat acronyms as whole words in camelCase: `loadHttpUrl` not `loadHTTPURL`.
+- Identifiers **must** only use ASCII letters, digits, underscores (for constants), and rarely `$`.
+
+### Constants
+
+`CONSTANT_CASE` indicates a value is intended not to be changed. It applies only to module-level symbols, static fields of module-level classes, and enum values.
+
+```ts
+const UNIT_SUFFIXES = { 'milliseconds': 'ms', 'seconds': 's' };
+
+class Foo {
+  private static readonly MY_SPECIAL_NUMBER = 5;
+}
+```
+
+---
+
+## 12. Comments & Documentation
+
+### JSDoc vs. Line Comments
+
+| Use | For |
+|---|---|
+| `/** JSDoc */` | Documentation a *user* of the code should read |
+| `// line comment` | Implementation details only relevant to maintainers |
+
+Multi-line comments **must** use multiple `//` lines — **not** `/* */` block style.
+
+```ts
+// ✅ Good
+// This is
+// a multi-line comment.
+
+// ❌ Bad
+/*
+ * This should use
+ * multiple single-line comments
+ */
+```
+
+### JSDoc Rules
+
+- Document **all top-level exports** with JSDoc.
+- Do **not** redundantly restate the parameter name/type — add information the name doesn't convey.
+- Do **not** declare types in `@param`/`@return` blocks — TypeScript handles that.
+- Do **not** write `@implements`, `@enum`, `@private`, `@override` — use the TypeScript keywords.
+- Write JSDoc **before** decorators, not between the decorator and the class.
+
+```ts
+// ✅ Good
+/**
+ * POSTs the request to start coffee brewing.
+ * @param amountLitres The amount to brew. Must fit the pot size!
+ */
+brew(amountLitres: number, logger: Logger) { ... }
+
+// ✅ Good — JSDoc before decorator
+/** Component that prints "bar". */
+@Component({ selector: 'foo', template: 'bar' })
+export class FooComponent {}
+
+// ❌ Bad — JSDoc between decorator and class
+@Component({ selector: 'foo' })
+/** Component that prints "bar". */
+export class FooComponent {}
+```
+
+### Parameter Name Comments
+
+When the method name and argument value don't convey the meaning of the parameter, add an inline `/* paramName= */` comment before the argument.
+
+```ts
+someFunction(obviousParam, /* shouldRender= */ true, /* name= */ 'hello');
+```
+
+---
+
+## 13. Disallowed Features
+
+The following are explicitly banned:
+
+| Feature | Reason |
+|---|---|
+| `var` | Function-scoped; causes subtle bugs. Use `const`/`let`. |
+| `eval()` / `Function(...string)` | Dangerous; blocked by Content Security Policies. |
+| `with` keyword | Makes code hard to understand; banned in strict mode. |
+| `debugger` in production | Must not appear in production code. |
+| `const enum` | Use plain `enum` — `const enum` is invisible to JS consumers. |
+| Modifying builtin prototypes | Breaks global assumptions; forbidden. |
+| `@ts-ignore` / `@ts-expect-error` / `@ts-nocheck` | Suppresses errors rather than fixing them. |
+| `namespace Foo { }` | Use ES modules instead. |
+| `require()` | Use ES6 `import` syntax. |
+| Omitting semicolons | Do not rely on Automatic Semicolon Insertion. |
+| `#private` fields | Use TypeScript's `private` keyword instead. |
+| `new String()` / `new Boolean()` / `new Number()` | Wrapper objects have surprising behavior. |
+| `Object.defineProperty` for accessors | Interferes with property renaming. |
+| `for...in` on arrays | Yields indices as strings, not values. |
+| Angle-bracket type assertions `<Foo>x` | Use `x as Foo` syntax. |
+| Throwing non-`Error` values | No stack trace. Only throw `Error` subclasses. |
+
+---
+
+## Quick Reference Cheatsheet
+
+```ts
+// ✅ Variables
+const x = 5;
+let y = 'mutable';
+
+// ✅ Imports / Exports
+import {Foo} from './foo';
+import * as bar from './bar';
+export class MyClass { }
+export const MY_CONST = 42;
+
+// ✅ Classes
+class Service {
+  private readonly items: string[] = [];
+  constructor(private readonly dep: Dep) {}
+  get count() { return this.items.length; } // pure getter
+}
+
+// ✅ Functions
+function compute(a: number, b: number): number { return a + b; }
+const doubled = arr.map(n => n * 2);
+
+// ✅ Types
+interface User { name: string; age?: number; }
+const user: User = { name: 'Alice' };
+const val: unknown = getVal(); // unknown over any
+
+// ✅ Control flow
+for (const item of list) { ... }
+for (const [k, v] of Object.entries(obj)) { ... }
+if (foo === 'bar') { ... }
+throw new Error('message');
+
+// ✅ Naming
+class UserService { }          // UpperCamelCase
+const userName = 'alice';      // lowerCamelCase
+const MAX_SIZE = 100;          // CONSTANT_CASE
+```
+
+---
+
+*For the full specification, see the [[Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html)](https://google.github.io/styleguide/tsguide.html).*<html><head></head><body><h1>TypeScript Coding Standards</h1>
+<blockquote>
+<p>Based on the <a href="https://google.github.io/styleguide/tsguide.html">Google TypeScript Style Guide</a>.<br>
+Uses <a href="https://tools.ietf.org/html/rfc2119">RFC 2119</a> terminology: <strong>must</strong> = required, <strong>should/prefer</strong> = recommended, <strong>may</strong> = optional, <strong>avoid</strong> = not recommended.</p>
+</blockquote>
+<hr>
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#1-source-file-basics">Source File Basics</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#2-source-file-structure">Source File Structure</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#3-imports">Imports</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#4-exports">Exports</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#5-language-features--variables">Language Features — Variables</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#6-language-features--arrays--objects">Language Features — Arrays &amp; Objects</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#7-language-features--classes">Language Features — Classes</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#8-language-features--functions">Language Features — Functions</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#9-control-structures">Control Structures</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#10-type-system">Type System</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#11-naming-conventions">Naming Conventions</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#12-comments--documentation">Comments &amp; Documentation</a></li>
+<li><a href="https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#13-disallowed-features">Disallowed Features</a></li>
+</ol>
+<hr>
+<h2>1. Source File Basics</h2>
+<h3>Encoding</h3>
+<ul>
+<li>Source files <strong>must</strong> be encoded in <strong>UTF-8</strong>.</li>
+</ul>
+<h3>Characters &amp; Escapes</h3>
+<ul>
+<li>Use the actual Unicode character (e.g. <code>∞</code>) for non-ASCII printable characters — not hex escapes like <code>\u221e</code>.</li>
+<li>For non-printable characters, use hex or Unicode escapes with an explanatory comment.</li>
+<li>Use named escape sequences (<code>\n</code>, <code>\t</code>, <code>\\</code>, etc.) rather than numeric escapes (<code>\x0a</code>, <code>\u000a</code>).</li>
+<li>Never use legacy octal escapes.</li>
+</ul>
+<pre><code class="language-ts">// ✅ Good
+const units = 'μs';
+const output = '\ufeff' + content; // byte order mark
+
+// ❌ Bad
+const units = '\u03bcs'; // Hard to read, error-prone
+</code></pre>
+<hr>
+<h2>2. Source File Structure</h2>
+<p>Files <strong>must</strong> follow this order, with <strong>exactly one blank line</strong> between each present section:</p>
+<ol>
+<li>Copyright / license (if present)</li>
+<li><code>@fileoverview</code> JSDoc (if present)</li>
+<li>Imports</li>
+<li>The file's implementation</li>
+</ol>
+<pre><code class="language-ts">/**
+ * @fileoverview Description of file and its purpose.
+ */
+
+import {Foo} from './foo';
+
+export class MyClass { ... }
+</code></pre>
+<hr>
+<h2>3. Imports</h2>
+<h3>Import Types</h3>
+
+Import type | Example | Use for
+-- | -- | --
+module (namespace) | import * as foo from '...'; | Large APIs with many symbols
+named (destructuring) | import {SomeThing} from '...'; | Preferred for most TypeScript imports
+default | import SomeThing from '...'; | Only when required by external libraries
+side-effect | import '...'; | Loading libraries for side-effects only
+
+
+<hr>
+<h2>Quick Reference Cheatsheet</h2>
+<pre><code class="language-ts">// ✅ Variables
+const x = 5;
+let y = 'mutable';
+
+// ✅ Imports / Exports
+import {Foo} from './foo';
+import * as bar from './bar';
+export class MyClass { }
+export const MY_CONST = 42;
+
+// ✅ Classes
+class Service {
+  private readonly items: string[] = [];
+  constructor(private readonly dep: Dep) {}
+  get count() { return this.items.length; } // pure getter
+}
+
+// ✅ Functions
+function compute(a: number, b: number): number { return a + b; }
+const doubled = arr.map(n =&gt; n * 2);
+
+// ✅ Types
+interface User { name: string; age?: number; }
+const user: User = { name: 'Alice' };
+const val: unknown = getVal(); // unknown over any
+
+// ✅ Control flow
+for (const item of list) { ... }
+for (const [k, v] of Object.entries(obj)) { ... }
+if (foo === 'bar') { ... }
+throw new Error('message');
+
+// ✅ Naming
+class UserService { }          // UpperCamelCase
+const userName = 'alice';      // lowerCamelCase
+const MAX_SIZE = 100;          // CONSTANT_CASE
+</code></pre>
+<hr>
+<p><em>For the full specification, see the <a href="https://google.github.io/styleguide/tsguide.html">Google TypeScript Style Guide</a>.</em></p></body></html># TypeScript Coding Standards
+
+> Based on the [[Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html)](https://google.github.io/styleguide/tsguide.html).  
+> Uses [[RFC 2119](https://tools.ietf.org/html/rfc2119)](https://tools.ietf.org/html/rfc2119) terminology: **must** = required, **should/prefer** = recommended, **may** = optional, **avoid** = not recommended.
+
+---
+
+## Table of Contents
+
+1. [[Source File Basics](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#1-source-file-basics)](#1-source-file-basics)
+2. [[Source File Structure](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#2-source-file-structure)](#2-source-file-structure)
+3. [[Imports](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#3-imports)](#3-imports)
+4. [[Exports](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#4-exports)](#4-exports)
+5. [[Language Features — Variables](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#5-language-features--variables)](#5-language-features--variables)
+6. [[Language Features — Arrays & Objects](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#6-language-features--arrays--objects)](#6-language-features--arrays--objects)
+7. [[Language Features — Classes](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#7-language-features--classes)](#7-language-features--classes)
+8. [[Language Features — Functions](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#8-language-features--functions)](#8-language-features--functions)
+9. [[Control Structures](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#9-control-structures)](#9-control-structures)
+10. [[Type System](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#10-type-system)](#10-type-system)
+11. [[Naming Conventions](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#11-naming-conventions)](#11-naming-conventions)
+12. [[Comments & Documentation](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#12-comments--documentation)](#12-comments--documentation)
+13. [[Disallowed Features](https://claude.ai/chat/98830e4a-7f66-4b0b-89db-95a14cee28cc#13-disallowed-features)](#13-disallowed-features)
+
+---
+
+## 1. Source File Basics
+
+### Encoding
+- Source files **must** be encoded in **UTF-8**.
+
+### Characters & Escapes
+- Use the actual Unicode character (e.g. `∞`) for non-ASCII printable characters — not hex escapes like `\u221e`.
+- For non-printable characters, use hex or Unicode escapes with an explanatory comment.
+- Use named escape sequences (`\n`, `\t`, `\\`, etc.) rather than numeric escapes (`\x0a`, `\u000a`).
+- Never use legacy octal escapes.
+
+```ts
+// ✅ Good
+const units = 'μs';
+const output = '\ufeff' + content; // byte order mark
+
+// ❌ Bad
+const units = '\u03bcs'; // Hard to read, error-prone
+```
+
+---
+
+## 2. Source File Structure
+
+Files **must** follow this order, with **exactly one blank line** between each present section:
+
+1. Copyright / license (if present)
+2. `@fileoverview` JSDoc (if present)
+3. Imports
+4. The file's implementation
+
+```ts
+/**
+ * @fileoverview Description of file and its purpose.
+ */
+
+import {Foo} from './foo';
+
+export class MyClass { ... }
+```
+
+---
+
+## 3. Imports
+
+### Import Types
+
+| Import type | Example | Use for |
+|---|---|---|
+| **module** (namespace) | `import * as foo from '...';` | Large APIs with many symbols |
+| **named** (destructuring) | `import {SomeThing} from '...';` | Preferred for most TypeScript imports |
+| **default** | `import SomeThing from '...';` | Only when required by external libraries |
+| **side-effect** | `import '...';` | Loading libraries for side-effects only |
+
+### Import Paths
+- **Must** use paths (relative or rooted) to import other TypeScript files.
+- **Should** use relative imports (`./foo`) for files within the same project — makes the project portable.
+- Avoid deep parent traversal (`../../../`) as it obscures structure.
+
+```ts
+// ✅ Good
+import {Symbol1} from 'path/from/root';
+import {Symbol2} from '../parent/file';
+import {Symbol3} from './sibling';
+```
+
+### Namespace vs. Named Imports
+- **Prefer named imports** for symbols used frequently or with clear standalone names.
+- **Prefer namespace imports** when using many different symbols from a large API.
+
+```ts
+// ✅ Good — namespace import for large API
+import * as tableview from './tableview';
+let item: tableview.Item | undefined;
+
+// ❌ Bad — long aliased named imports for the same thing
+import {Item as TableviewItem, Header as TableviewHeader} from './tableview';
+```
+
+```ts
+// ✅ Good — named imports for well-known test helpers
+import {describe, it, expect} from './testing';
+
+// ❌ Bad — namespace adds noise for common functions
+import * as testing from './testing';
+testing.describe('foo', () => { testing.it('bar', () => { ... }); });
+```
+
+### Import/Export Type
+- Use `import type {...}` when the imported symbol is only used as a type.
+- Use `export type` when re-exporting a type.
+
+```ts
+import type {Foo} from './foo';   // type-only
+import {Bar} from './foo';         // value
+
+export type {AnInterface} from './foo';
+```
+
+### Modules vs. Namespaces
+- Code **must** use ES module imports/exports (`import`/`export`).
+- Code **must not** use the `namespace Foo { }` construct (except to interface with third-party code).
+- Code **must not** use `require()` — use ES6 `import` syntax.
+
+```ts
+// ❌ Bad
+namespace Rocket { function launch() { ... } }
+/// <reference path="..."/>
+import x = require('mydep');
+
+// ✅ Good
+import {launch} from './rocket';
+```
+
+---
+
+## 4. Exports
+
+### Always Use Named Exports
+
+```ts
+// ✅ Good
+export class Foo { ... }
+export const FOO = 1;
+export function bar() { return 1; }
+
+// ❌ Bad — default exports have no canonical name
+export default class Foo { ... }
+```
+
+**Why no defaults?** Default exports allow any import name (`import Foo from './bar'` and `import Bar from './bar'` are both legal), making central maintenance harder and errors less visible.
+
+### Export Rules
+
+- **Do not** use `export let` — mutable exports are hard to reason about and behave inconsistently with re-exports.
+- **Do not** create container classes with static methods/properties just for namespacing — export individual constants and functions instead.
+- Only export symbols that are used outside the module. Minimize exported API surface.
+
+```ts
+// ❌ Bad — mutable export
+export let foo = 3;
+
+// ✅ Good — use an explicit getter for mutable state
+let foo = 3;
+export function getFoo() { return foo; }
+
+// ❌ Bad — container class as namespace
+export class Container {
+  static FOO = 1;
+  static bar() { return 1; }
+}
+
+// ✅ Good — individual exports
+export const FOO = 1;
+export function bar() { return 1; }
+```
+
+---
+
+## 5. Language Features — Variables
+
+### Use `const` and `let`, Never `var`
+
+- **Always** use `const` or `let`.
+- **Default to `const`** — use `let` only when the variable needs to be reassigned.
+- **Never** use `var` — it is function-scoped and causes subtle bugs.
+- Declare **one variable per declaration** — no `let a = 1, b = 2;`.
+- Variables **must not** be used before their declaration.
+
+```ts
+// ✅ Good
+const foo = otherValue;  // Never changes
+let bar = someValue;     // Will be reassigned later
+
+// ❌ Bad
+var foo = someValue;     // Function-scoped, avoid
+let a = 1, b = 2;        // Multiple declarations
+```
+
+---
+
+## 6. Language Features — Arrays & Objects
+
+### Arrays
+
+- **Do not** use the `Array()` constructor — its behavior is inconsistent (`new Array(2)` vs `new Array(2, 3)`).
+- Use bracket notation `[]` to initialize arrays.
+- **Do not** define non-numeric properties on arrays — use a `Map` or `Object` instead.
+- When using spread (`[...foo]`), only spread iterables. Never spread `null`, `undefined`, or primitives.
+
+```ts
+// ✅ Good
+const a = [2];
+const b = [2, 3];
+const c = [...foo, 6, 7];
+
+// ❌ Bad
+const a = new Array(2);    // [undefined, undefined]
+const b = new Array(2, 3); // [2, 3] — confusing inconsistency
+```
+
+### Array Destructuring
+
+```ts
+const [a, b, c, ...rest] = generateResults();
+let [, b,, d] = someArray; // Omit unused elements
+
+// ✅ Good — default values on left-hand side
+function destructured([a = 4, b = 2] = []) { ... }
+
+// ❌ Bad
+function badDestructuring([a, b] = [4, 2]) { ... }
+```
+
+### Objects
+
+- **Do not** use the `Object()` constructor — use object literals `{}` instead.
+- **Do not** use unfiltered `for (... in ...)` — it includes prototype chain properties.
+- When using spread (`{...bar}`), only spread objects. Never spread arrays, `null`, `undefined`, or primitives.
+
+```ts
+// ✅ Good — safe object iteration
+for (const x of Object.keys(someObj)) { ... }
+for (const [key, value] of Object.entries(someObj)) { ... }
+
+// ❌ Bad — iterates prototype chain
+for (const x in someObj) { ... }
+```
+
+### Object Destructuring
+
+Keep destructured function parameters simple — one level, unquoted shorthand properties. Default values go on the left-hand side.
+
+```ts
+// ✅ Good
+function f({num, str = 'default'}: Options = {}) {}
+
+// ❌ Bad — too deeply nested
+function f({x: {num, str}}: {x: Options}) {}
+```
+
+---
+
+## 7. Language Features — Classes
+
+### Class Declarations & Methods
+
+- Class declarations **must not** end with a semicolon.
+- Class method declarations **must not** be separated by semicolons.
+- Separate methods from surrounding code with a single blank line.
+
+```ts
+// ✅ Good
+class Foo {
+  doThing() {
+    console.log('A');
   }
 
-  // 6. Return JSX
-  return (
-    &lt;div className="schedule-card"&gt;
-      &lt;h3&gt;{courseName}&lt;/h3&gt;
-      &lt;p&gt;{facultyName} — Room {room}&lt;/p&gt;
-      &lt;p&gt;{time}&lt;/p&gt;
-      &lt;button onClick={handleToggle}&gt;
-        {isExpanded ? "Collapse" : "Details"}
-      &lt;/button&gt;
-    &lt;/div&gt;
-  );
+  getOtherThing(): number {
+    return 4;
+  }
+}
+```
+
+### Constructors
+
+- Constructor calls **must** use parentheses, even with no arguments: `new Foo()` not `new Foo`.
+- Omit empty constructors — ES2015 provides a default. But keep constructors with parameter properties, visibility modifiers, or decorators.
+- Separate the constructor from surrounding code with a single blank line above and below.
+
+### Class Members
+
+| Rule | Detail |
+|---|---|
+| **No `#private` fields** | Use TypeScript's `private` keyword instead |
+| **Use `readonly`** | Mark properties never reassigned outside the constructor |
+| **Use parameter properties** | `constructor(private readonly bar: Bar) {}` instead of plumbing in constructor body |
+| **Initialize fields at declaration** | Avoids needing a constructor at all |
+| **No `public` modifier** | Symbols are public by default; omit unless needed for non-readonly parameter properties |
+| **No `this` in static methods** | Surprising and encourages anti-patterns |
+
+```ts
+// ✅ Good
+class Foo {
+  private readonly userList: string[] = [];
+  constructor(private readonly barService: BarService) {}
 }
 
-// 7. Export
-export default ScheduleCard;
-</code></pre>
-<hr>
-<h2>4. Code Layout</h2>
-<hr>
-<h3>4.1 Indentation</h3>
-<ul>
-<li>Use <strong>2 spaces</strong> per indentation level (standard for React/JSX).</li>
-<li>Never use tabs.</li>
-</ul>
-<pre><code class="language-jsx">function Navbar() {
-  return (
-    &lt;nav&gt;
-      &lt;ul&gt;
-        &lt;li&gt;Home&lt;/li&gt;
-        &lt;li&gt;Schedule&lt;/li&gt;
-        &lt;li&gt;Routine&lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/nav&gt;
-  );
+// ❌ Bad
+class Clazz {
+  #ident = 1;             // Private identifier — use `private` keyword
 }
-</code></pre>
-<hr>
-<h3>4.2 Line Length</h3>
-<ul>
-<li>Keep lines under <strong>100 characters</strong>.</li>
-<li>Break long JSX props across multiple lines — one prop per line when there are 3 or more:</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Correct
-&lt;ScheduleCard
-  courseName="Digital Image Processing"
-  facultyName="Dr. Hasan"
-  room="Lab 3"
-  time="08:30 AM"
-  isActive={true}
-/&gt;
+class Foo {
+  public bar = new Bar(); // `public` is redundant
+}
+```
 
-// ❌ Wrong
-&lt;ScheduleCard courseName="Digital Image Processing" facultyName="Dr. Hasan" room="Lab 3" time="08:30 AM" isActive={true} /&gt;
-</code></pre>
-<hr>
-<h3>4.3 Blank Lines</h3>
-<ul>
-<li>Add <strong>one blank line</strong> between logical sections inside a component.</li>
-<li>Add <strong>two blank lines</strong> between top-level function definitions.</li>
-</ul>
-<hr>
-<h3>4.4 Semicolons</h3>
-<ul>
-<li>Always end statements with a semicolon.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Correct
-const courseId = "CSE-405";
-import React from "react";
+### Visibility
 
-// ❌ Wrong
-const courseId = "CSE-405"
-</code></pre>
-<hr>
-<h3>4.5 Quotes</h3>
-<ul>
-<li>Use <strong>double quotes</strong> <code>"</code> for JSX attributes.</li>
-<li>Use <strong>single quotes</strong> <code>'</code> or template literals for JavaScript strings.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Correct
-&lt;button className="submit-btn"&gt;Submit&lt;/button&gt;
-const label = 'Submit Schedule';
-const message = `Hello, ${userName}`;
+- Limit symbol visibility as much as possible.
+- Never use `obj['foo']` to bypass TypeScript's visibility.
+- Properties used from outside the class lexical scope (e.g. Angular templates) must be `protected` or `public`, not `private`.
 
-// ❌ Wrong
-&lt;button className='submit-btn'&gt;Submit&lt;/button&gt;
-</code></pre>
-<hr>
-<h2>5. State Management</h2>
-<hr>
-<ul>
-<li>Prefer <strong><code>useState</code></strong> for local component state.</li>
-<li>Each <code>useState</code> should manage <strong>one logical piece of state</strong> — don't lump unrelated things together.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Correct — separate concerns
-const [isLoading, setIsLoading] = useState(false);
-const [errorMessage, setErrorMessage] = useState("");
-const [scheduleList, setScheduleList] = useState([]);
+### Getters and Setters
 
-// ❌ Avoid — unrelated state grouped together
-const [state, setState] = useState({
-  isLoading: false,
-  error: "",
-  data: [],
-});
-</code></pre>
-<ul>
-<li>Use <strong>React Context</strong> for shared global state (auth, user role, selected semester).</li>
-<li>Avoid prop drilling more than 2 levels deep — use Context instead.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Good — using context for auth
-const { currentUser } = useContext(AuthContext);
+- Getter methods **must** be pure functions — no side effects, no observable state change.
+- Do not define accessors using `Object.defineProperty`.
+- Do not create "pass-through" accessors — make the property `public` or `readonly` instead.
 
-// ❌ Bad — drilling props through multiple components
-&lt;Parent user={user}&gt;
-  &lt;Child user={user}&gt;
-    &lt;GrandChild user={user} /&gt;
-  &lt;/Child&gt;
-&lt;/Parent&gt;
-</code></pre>
-<ul>
-<li><strong>Do not store derived values in state.</strong> Compute them directly from existing state.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Correct — derive from state
-const [scheduleList, setScheduleList] = useState([]);
-const totalCourses = scheduleList.length;           // derived, not stored
-const hasConflict = scheduleList.some(s =&gt; s.conflict);
-
-// ❌ Wrong — storing derived values in state
-const [totalCourses, setTotalCourses] = useState(0); // redundant!
-</code></pre>
-<hr>
-<h2>6. Comments</h2>
-<hr>
-<ul>
-<li>Write comments for complex logic only — self-explanatory code doesn't need comments.</li>
-<li>Comment <strong>why</strong> something is done, not <strong>what</strong> is done.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Useful comment — explains WHY
-// Rooms 101–105 are reserved for labs and cannot be used for theory classes
-const availableRooms = rooms.filter(r =&gt; r.number &gt; 105 || r.type === "theory");
-
-// ✅ Useful comment — non-obvious business logic
-// Detect scheduling conflict: same room AND same time slot
-function hasConflict(a, b) {
-  return a.room === b.room &amp;&amp; a.timeSlot === b.timeSlot;
+```ts
+// ✅ Good
+class Foo {
+  private wrappedBar = '';
+  get bar() { return this.wrappedBar || 'bar'; }
+  set bar(wrapped: string) { this.wrappedBar = wrapped.trim(); }
 }
 
-// ❌ Unnecessary comment — the code is self-explanatory
-// increment count by 1
-setCount(count + 1);
-</code></pre>
-<ul>
-<li>Use <code>//</code> for single-line comments.</li>
-<li>Use <code>{/* comment */}</code> inside JSX.</li>
-</ul>
-<pre><code class="language-jsx">return (
-  &lt;div className="schedule-card"&gt;
-    {/* Show conflict badge only if there is an overlap */}
-    {hasConflict &amp;&amp; &lt;span className="conflict-badge"&gt;Conflict!&lt;/span&gt;}
-    &lt;p&gt;{courseName}&lt;/p&gt;
-  &lt;/div&gt;
-);
-</code></pre>
-<hr>
-<h2>7. Imports Order</h2>
-<hr>
-<p>Always organize imports in this order:</p>
-<pre><code class="language-jsx">// 1. React core
-import React, { useState, useEffect } from "react";
+// ❌ Bad
+class Foo {
+  nextId = 0;
+  get next() { return this.nextId++; } // Getter changes state!
+}
+```
 
-// 2. Third-party libraries
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
+---
 
-// 3. Context
-import AuthContext from "../../context/AuthContext";
+## 8. Language Features — Functions
 
-// 4. Internal components
-import ScheduleCard from "../components/ScheduleCard/ScheduleCard";
-import RoutineTable from "../components/RoutineTable/RoutineTable";
+### Declarations vs. Expressions
 
-// 5. Hooks
-import useSchedule from "../../hooks/useSchedule";
+- **Prefer function declarations** over arrow functions or expressions for named functions.
+- **Do not** use `function` expressions — use arrow functions instead.
+- **Exception:** Use function expressions only when code must dynamically rebind `this`, or for generators.
 
-// 6. Utilities / services
-import { formatTime } from "../../utils/formatTime";
-import { fetchSchedule } from "../../services/scheduleService";
+```ts
+// ✅ Good — named function
+function foo() { return 42; }
 
-// 7. Constants
-import { DAYS_OF_WEEK, MAX_COURSES_PER_DAY } from "../../constants/config";
+// ✅ Good — arrow for callbacks
+const numbers = ['11', '5'].map((n) => parseInt(n));
 
-// 8. Styles
-import "./Dashboard.css";
-</code></pre>
-<hr>
-<h2>8. CSS Conventions</h2>
-<hr>
-<ul>
-<li>Use <strong>kebab-case</strong> for CSS class names.</li>
-</ul>
-<pre><code class="language-css">/* ✅ Correct */
-.schedule-card { }
-.faculty-name { }
-.routine-table-header { }
-.conflict-warning-badge { }
+// ❌ Bad — function expression
+bar(function() { ... });
 
-/* ❌ Wrong */
-.scheduleCard { }
-.FacultyName { }
-.routineTableHeader { }
-</code></pre>
-<ul>
-<li>Use <strong>component-scoped CSS files</strong> (e.g., <code>ScheduleCard.css</code> for <code>ScheduleCard.jsx</code>).</li>
-<li>Prefix class names with the component name to avoid global conflicts.</li>
-</ul>
-<pre><code class="language-css">/* ScheduleCard.css */
-.schedule-card { ... }
-.schedule-card-title { ... }
-.schedule-card-footer { ... }
-.schedule-card-active { ... }   /* state variant */
-</code></pre>
-<ul>
-<li>Avoid inline styles unless the value is dynamically computed.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Acceptable — dynamic value
-&lt;div style={{ backgroundColor: course.color }}&gt;...&lt;/div&gt;
+// ❌ Bad — passing named function directly as callback (unexpected args)
+const numbers = ['11', '5', '10'].map(parseInt); // > [11, NaN, 2]
+```
 
-// ❌ Wrong — use a CSS class instead
-&lt;div style={{ padding: "16px", fontWeight: "bold" }}&gt;...&lt;/div&gt;
-</code></pre>
-<hr>
-<h2>9. Conditional Rendering</h2>
-<hr>
-<ul>
-<li>Use the <strong>ternary operator</strong> for simple if/else rendering.</li>
-<li>Use <strong>short-circuit (<code>&amp;&amp;</code>)</strong> for "render only if true" cases.</li>
-<li>Avoid nested ternaries — extract to a variable instead.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Ternary — simple conditional
-{isLoggedIn ? &lt;Dashboard /&gt; : &lt;LoginPage /&gt;}
+### Arrow Functions
 
-// ✅ Short-circuit — render only when true
-{hasConflict &amp;&amp; &lt;ConflictAlert message="Scheduling conflict detected!" /&gt;}
+- Use **block bodies** `{ }` when the return value is not used (prevents accidental return value leaks).
+- Use **concise bodies** (expression) when the return value is actually used.
+- The `void` operator can ensure an arrow function returns `undefined` when result is unused.
 
-// ❌ Avoid — nested ternary is hard to read
-{isAdmin ? &lt;AdminPanel /&gt; : isFaculty ? &lt;FacultyPanel /&gt; : &lt;StudentPanel /&gt;}
+```ts
+// ✅ Good
+myPromise.then(v => { console.log(v); });           // Block body — return unused
+const doubled = arr.map(v => v * 2);                // Concise — return used
+myPromise.then(v => void console.log(v));           // void for explicit undefined
 
-// ✅ Better — use a variable
-let Panel = &lt;StudentPanel /&gt;;
-if (isAdmin) Panel = &lt;AdminPanel /&gt;;
-else if (isFaculty) Panel = &lt;FacultyPanel /&gt;;
-return &lt;div&gt;{Panel}&lt;/div&gt;;
-</code></pre>
-<hr>
-<h2>10. Lists and Keys</h2>
-<hr>
-<ul>
-<li>Always provide a <strong>stable, unique <code>key</code></strong> prop when rendering lists.</li>
-<li>Never use the array <strong>index</strong> as a key for dynamic lists.</li>
-</ul>
-<pre><code class="language-jsx">// ✅ Correct — using a stable unique ID
-{scheduleList.map((course) =&gt; (
-  &lt;ScheduleCard
-    key={course.id}
-    courseName={course.name}
-    room={course.room}
-  /&gt;
-))}
+// ❌ Bad
+myPromise.then(v => console.log(v)); // Leaks return value
+```
 
-// ❌ Wrong — using array index as key
-{scheduleList.map((course, index) =&gt; (
-  &lt;ScheduleCard key={index} courseName={course.name} /&gt;
-))}
-</code></pre>
-<hr>
-<h2>11. Git Commit Message Convention</h2>
-<hr>
-<p>Use a consistent format for all commit messages:</p>
-<pre><code>&lt;type&gt;: &lt;short description&gt;
-</code></pre>
-<p><strong>Types:</strong></p>
+### `this` and Binding
 
-Type | Use for
--- | --
-feat | A new feature
-fix | A bug fix
-style | CSS or formatting changes
-refactor | Code restructuring
-docs | Documentation updates
-chore | Dependency or config updates
+- **Do not** use `bind()` when installing event handlers — it creates a temporary reference that can't be uninstalled.
+- **Prefer arrow functions** over `f.bind(this)` for capturing `this`.
+- Classes **should not** contain properties initialized to arrow functions (except for event handlers needing stable uninstallable references).
 
+```ts
+// ✅ Good
+class DelayHandler {
+  constructor() {
+    setTimeout(() => { this.patienceTracker(); }, 5000);
+  }
+  private patienceTracker() { this.waitedPatiently = true; }
+}
 
-<p><strong>Examples:</strong></p>
-<pre><code>feat: add conflict detection for overlapping time slots
-fix: fix active link highlight on route change
-style: adjust responsive grid for routine table
-docs: add coding standard wiki page
-refactor: move fetch logic into useSchedule hook
-chore: update react-router-dom to v6.14
-</code></pre>
-<hr>
-<h2>References</h2>
-<ul>
-<li><a href="https://react.dev/">React Official Docs</a></li>
-<li><a href="https://github.com/airbnb/javascript/tree/master/react">Airbnb React/JSX Style Guide</a></li>
-<li><a href="https://www.conventionalcommits.org/">Conventional Commits</a></li>
-<li><a href="https://peps.python.org/pep-0008/">PEP 8 (for general coding principles)</a></li>
-<li><a href="https://github.com/JU-CSE-27/swe-wiki/blob/master/resources/Updated_coding-standard.pdf">SWE Wiki Coding Standard — JU CSE</a></li>
-</ul></body></html># Coding Conventions and Guidelines
+// ❌ Bad
+document.body.onclick = clickHandler; // `this` is unbound
+window.addEventListener('unload', this.listener.bind(this)); // Can't uninstall
+```
 
+### Parameters
+
+- Use a **rest parameter** instead of `arguments`. Never name a variable `arguments`.
+- Use **spread syntax** instead of `Function.prototype.apply`.
+- Give default initializers to optional parameters; initializers must have no side effects.
+
+```ts
+function variadic(array: string[], ...numbers: number[]) {}
+myFunction(...array, ...iterable);
+
+// ✅ Good
+function process(name: string, ctx: string[] = []) {}
+
+// ❌ Bad
+let counter = 0;
+function newId(index = counter++) {} // Side-effecting initializer
+```
+
+---
+
+## 9. Control Structures
+
+### Blocks
+
+Control flow statements (`if`, `else`, `for`, `do`, `while`) **always** use braced blocks, even for single statements.
+
+```ts
+// ✅ Good
+for (let i = 0; i < x; i++) {
+  doSomethingWith(i);
+}
+
+// ❌ Bad
+for (let i = 0; i < x; i++) doSomethingWith(i);
+
+// Exception: single-line if is allowed
+if (x) x.doFoo();
+```
+
+### Equality
+
+**Always** use `===` and `!==`. The double-equality operators cause error-prone type coercion.
+
+```ts
+// ✅ Good
+if (foo === 'bar') { ... }
+
+// ❌ Bad
+if (foo == 'bar') { ... } // Type coercion
+
+// Exception: comparing to null (covers both null and undefined)
+if (foo == null) { ... }
+```
+
+### Switch Statements
+
+- All `switch` statements **must** have a `default` case (placed last).
+- Non-empty `case` blocks **must not** fall through — use `break`, `return`, or `throw`.
+
+```ts
+// ✅ Good
+switch (x) {
+  case Y:
+    doSomething();
+    break;
+  default:
+    // nothing to do
+}
+```
+
+### Iteration
+
+Prefer `for...of` for arrays. Use `Object.keys()` / `Object.values()` / `Object.entries()` for objects.
+
+```ts
+// ✅ Good
+for (const x of someArr) { ... }
+for (const [key, value] of Object.entries(someObj)) { ... }
+
+// ❌ Bad
+for (const x in someArray) { ... } // x is the INDEX (as string), not the value!
+```
+
+### Exception Handling
+
+- **Always** use `new Error()` when throwing — not `throw 'string'` or `Error()` without `new`.
+- **Only throw** instances of `Error` or its subclasses (non-Error throws produce no stack trace).
+- Empty catch blocks **must** include a comment explaining why no action is taken.
+- Keep try blocks focused — move non-throwable code outside the try block.
+
+```ts
+// ✅ Good
+throw new Error('Something went wrong.');
+class MyError extends Error {}
+throw new MyError('custom error');
+
+// ❌ Bad
+throw 'oh noes!';   // No stack trace
+throw Error('...');  // Inconsistent with how objects are instantiated
+```
+
+### Type & Non-Nullability Assertions
+
+Avoid `x as Foo` and `y!` without an explicit reason. Prefer runtime checks.
+
+```ts
+// ✅ Good — runtime check
+if (x instanceof Foo) { x.foo(); }
+if (y) { y.bar(); }
+
+// Acceptable when reason is clear
+// x is a Foo, because ...
+(x as Foo).foo();
+```
+
+- Always use `as` syntax for type assertions (not angle brackets `<Foo>x`).
+- For double assertions, use `unknown` as the intermediate type (not `any` or `{}`).
+- Use type annotations (`: Foo`) on object literals, not type assertions (`as Foo`).
+
+---
+
+## 10. Type System
+
+### Type Inference
+
+Rely on TypeScript's type inference for trivially inferred types. Add annotations for complex expressions.
+
+```ts
+// ✅ Good — inferred
+const x = 15;
+const flag = true;
+
+// ✅ Good — annotation adds clarity for complex return
+const value: string[] = await rpc.getSomeValue().transform();
+
+// ✅ Good — explicit generic needed for empty collection
+const x = new Set<string>();
+
+// ❌ Bad — redundant annotations
+const x: boolean = true;
+const x: Set<string> = new Set();
+```
+
+### Interfaces vs. Type Aliases
+
+**Prefer interfaces** over type aliases for object types.
+
+```ts
+// ✅ Good
+interface User {
+  firstName: string;
+  lastName: string;
+}
+
+// ❌ Avoid
+type User = {
+  firstName: string;
+  lastName: string;
+};
+```
+
+### Null & Undefined
+
+- TypeScript supports both `undefined` and `null` — use whichever matches the surrounding API context.
+- **Do not** embed `|null` or `|undefined` in type aliases — add them at the point of use.
+- **Prefer optional `?` fields** over explicit `| undefined` in type signatures.
+- For classes, initialize fields as much as possible; explicitly set optional fields to `undefined`.
+
+```ts
+// ✅ Good
+type CoffeeResponse = Latte | Americano;
+class CoffeeService {
+  getLatte(): CoffeeResponse | undefined { ... }
+}
+
+interface CoffeeOrder {
+  sugarCubes: number;
+  milk?: Whole | LowFat;  // optional preferred
+}
+
+// ❌ Bad
+type CoffeeResponse = Latte | Americano | undefined; // null/undefined in alias
+```
+
+### Avoiding `any`
+
+`any` defeats TypeScript's type safety. Prefer alternatives:
+
+| Instead of `any` | Use |
+|---|---|
+| Unknown external value | `unknown` — forces narrowing before use |
+| Known shape | An interface or inline object type |
+| Generic behavior | A generic type parameter `<T>` |
+| Suppressing errors | `// tslint:disable-next-line:no-any` + a comment explaining why |
+
+```ts
+// ✅ Good — unknown forces safe narrowing
+const val: unknown = getValue();
+if (typeof val === 'string') { console.log(val.toUpperCase()); }
+
+// ❌ Bad — any skips all checks
+const danger: any = getValue();
+danger.whoops(); // Completely unchecked!
+```
+
+### Array Types
+
+Use shorthand syntax for simple types; `Array<T>` for complex types.
+
+```ts
+// ✅ Good
+let a: string[];
+let b: readonly string[];
+let e: Array<{n: number, s: string}>;   // Complex — use Array<T>
+let f: Array<string | number>;           // Union — use Array<T>
+
+// ❌ Bad
+let a: Array<string>;    // Use string[] shorthand
+```
+
+### Wrapper Types
+
+**Never** use the uppercase wrapper types as type annotations or constructors.
+
+```ts
+// ✅ Good
+const s: string = 'hello';
+const b: boolean = false;
+
+// ❌ Bad
+const s = new String('hello'); // Surprising behavior
+const b = new Boolean(false);  // new Boolean(false) === true !
+```
+
+### Structural Types
+
+Use interfaces to define structural types. Declare the type explicitly at the symbol's declaration site.
+
+```ts
+// ✅ Good
+const foo: Foo = { a: 123, b: 'abc' };
+
+// ❌ Bad — errors appear at call site, not declaration
+const badFoo = { a: 123, b: 'abc' };
+```
+
+---
+
+## 11. Naming Conventions
+
+### Casing Rules by Identifier Type
+
+| Style | Used for |
+|---|---|
+| `UpperCamelCase` | class, interface, type, enum, decorator, type parameters |
+| `lowerCamelCase` | variable, parameter, function, method, property, module alias |
+| `CONSTANT_CASE` | global constants, enum values |
+| `snake_case` | file names |
+
+### Descriptive Names
+
+Names **must** be descriptive and clear to a new reader.
+
+```ts
+// ✅ Good
+errorCount          // No abbreviation
+dnsConnectionIndex  // Well-known acronym
+customerId          // Ubiquitous abbreviation
+
+// ❌ Bad
+n                   // Meaningless
+nErr                // Ambiguous
+cstmrId             // Deletes internal letters
+kSecondsPerDay      // Hungarian notation
+customerID          // Wrong camelcase of "ID"
+```
+
+### Specific Rules
+
+- **Do not** use trailing or leading underscores for private properties or methods.
+- **Do not** prefix interfaces with `I` (e.g. `IMyInterface`) — name them for what they represent.
+- **Do not** use the `opt_` prefix for optional parameters.
+- Treat acronyms as whole words in camelCase: `loadHttpUrl` not `loadHTTPURL`.
+- Identifiers **must** only use ASCII letters, digits, underscores (for constants), and rarely `$`.
+
+### Constants
+
+`CONSTANT_CASE` indicates a value is intended not to be changed. It applies only to module-level symbols, static fields of module-level classes, and enum values.
+
+```ts
+const UNIT_SUFFIXES = { 'milliseconds': 'ms', 'seconds': 's' };
+
+class Foo {
+  private static readonly MY_SPECIAL_NUMBER = 5;
+}
+```
+
+---
+
+## 12. Comments & Documentation
+
+### JSDoc vs. Line Comments
+
+| Use | For |
+|---|---|
+| `/** JSDoc */` | Documentation a *user* of the code should read |
+| `// line comment` | Implementation details only relevant to maintainers |
+
+Multi-line comments **must** use multiple `//` lines — **not** `/* */` block style.
+
+```ts
+// ✅ Good
+// This is
+// a multi-line comment.
+
+// ❌ Bad
+/*
+ * This should use
+ * multiple single-line comments
+ */
+```
+
+### JSDoc Rules
+
+- Document **all top-level exports** with JSDoc.
+- Do **not** redundantly restate the parameter name/type — add information the name doesn't convey.
+- Do **not** declare types in `@param`/`@return` blocks — TypeScript handles that.
+- Do **not** write `@implements`, `@enum`, `@private`, `@override` — use the TypeScript keywords.
+- Write JSDoc **before** decorators, not between the decorator and the class.
+
+```ts
+// ✅ Good
+/**
+ * POSTs the request to start coffee brewing.
+ * @param amountLitres The amount to brew. Must fit the pot size!
+ */
+brew(amountLitres: number, logger: Logger) { ... }
+
+// ✅ Good — JSDoc before decorator
+/** Component that prints "bar". */
+@Component({ selector: 'foo', template: 'bar' })
+export class FooComponent {}
+
+// ❌ Bad — JSDoc between decorator and class
+@Component({ selector: 'foo' })
+/** Component that prints "bar". */
+export class FooComponent {}
+```
+
+### Parameter Name Comments
+
+When the method name and argument value don't convey the meaning of the parameter, add an inline `/* paramName= */` comment before the argument.
+
+```ts
+someFunction(obviousParam, /* shouldRender= */ true, /* name= */ 'hello');
+```
+
+---
+
+## 13. Disallowed Features
+
+The following are explicitly banned:
+
+| Feature | Reason |
+|---|---|
+| `var` | Function-scoped; causes subtle bugs. Use `const`/`let`. |
+| `eval()` / `Function(...string)` | Dangerous; blocked by Content Security Policies. |
+| `with` keyword | Makes code hard to understand; banned in strict mode. |
+| `debugger` in production | Must not appear in production code. |
+| `const enum` | Use plain `enum` — `const enum` is invisible to JS consumers. |
+| Modifying builtin prototypes | Breaks global assumptions; forbidden. |
+| `@ts-ignore` / `@ts-expect-error` / `@ts-nocheck` | Suppresses errors rather than fixing them. |
+| `namespace Foo { }` | Use ES modules instead. |
+| `require()` | Use ES6 `import` syntax. |
+| Omitting semicolons | Do not rely on Automatic Semicolon Insertion. |
+| `#private` fields | Use TypeScript's `private` keyword instead. |
+| `new String()` / `new Boolean()` / `new Number()` | Wrapper objects have surprising behavior. |
+| `Object.defineProperty` for accessors | Interferes with property renaming. |
+| `for...in` on arrays | Yields indices as strings, not values. |
+| Angle-bracket type assertions `<Foo>x` | Use `x as Foo` syntax. |
+| Throwing non-`Error` values | No stack trace. Only throw `Error` subclasses. |
+
+---
+
+## Quick Reference Cheatsheet
+
+```ts
+// ✅ Variables
+const x = 5;
+let y = 'mutable';
+
+// ✅ Imports / Exports
+import {Foo} from './foo';
+import * as bar from './bar';
+export class MyClass { }
+export const MY_CONST = 42;
+
+// ✅ Classes
+class Service {
+  private readonly items: string[] = [];
+  constructor(private readonly dep: Dep) {}
+  get count() { return this.items.length; } // pure getter
+}
+
+// ✅ Functions
+function compute(a: number, b: number): number { return a + b; }
+const doubled = arr.map(n => n * 2);
+
+// ✅ Types
+interface User { name: string; age?: number; }
+const user: User = { name: 'Alice' };
+const val: unknown = getVal(); // unknown over any
+
+// ✅ Control flow
+for (const item of list) { ... }
+for (const [k, v] of Object.entries(obj)) { ... }
+if (foo === 'bar') { ... }
+throw new Error('message');
+
+// ✅ Naming
+class UserService { }          // UpperCamelCase
+const userName = 'alice';      // lowerCamelCase
+const MAX_SIZE = 100;          // CONSTANT_CASE
+```
+
+---
+
+*For the full specification, see the [[Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html)](https://google.github.io/styleguide/tsguide.html).*
