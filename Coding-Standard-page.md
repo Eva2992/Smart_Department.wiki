@@ -1,69 +1,66 @@
 # 💙 TypeScript Coding Standards
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript)
-![Style Guide](https://img.shields.io/badge/Inspired_by-Google_TS_Style_Guide-blue?style=for-the-badge)
+![Google Style](https://img.shields.io/badge/Inspired%20by-Google%20TS%20Style%20Guide-blue?style=for-the-badge)
 
-> A concise coding standard inspired by the Google TypeScript Style Guide.
+> **Concise coding standards** inspired by the Google TypeScript Style Guide.
 
 ---
 
-## 📑 Quick Navigation
-
+## 📑 Contents
 - 🎯 Principles
 - 📦 Imports & Exports
 - 🔤 Variables
 - ⚙️ Functions
-- 🏛️ Classes & Types
+- 🏛 Classes & Types
 - 📝 Naming
 - 💬 Comments
-- 🚫 Avoid
-- ✅ Checklist
+- 🚫 Disallowed
+- ✅ Cheat Sheet
 
 ```mermaid
 flowchart LR
-Readable --> Consistent --> Maintainable --> Reliable
+Readability-->Consistency-->Maintainability-->Quality
 ```
 
----
-
-# 🎯 Core Principles
-
-- ✅ Prefer readability over cleverness.
-- ✅ Write small, focused modules.
-- ✅ Keep APIs strongly typed.
-- ✅ Be consistent across the project.
+# 🎯 Principles
+- **Must** write readable code.
+- **Prefer** explicit, strong typing.
+- **Avoid** clever or overly complex code.
 
 ---
 
 # 📦 Imports & Exports
 
-| ✅ Good | ❌ Avoid |
-|---------|---------|
+| ✅ Good | ❌ Bad |
+|---|---|
 | Named imports | `require()` |
-| `import type` for types | `namespace` |
+| `import type` | `namespace` |
 | Named exports | Default exports everywhere |
 
 ```ts
-// ✅ Good
+// ✅
 import type { User } from "./types";
-import { UserService } from "./service";
+import { Service } from "./service";
+export class UserService {}
 
-// ❌ Bad
+// ❌
 const svc = require("./service");
+export default class Service {}
 ```
 
 ---
 
 # 🔤 Variables
 
-> **Rule:** Prefer `const`. Use `let` only when reassignment is needed.
+> Prefer `const`; use `let` only when reassignment is required.
 
 ```ts
-// ✅ Good
-const apiUrl = "...";
+// ✅
+const url = "...";
 let retries = 0;
 
-// ❌ Bad
+// ❌
 var count = 0;
 let a = 1, b = 2;
 ```
@@ -72,38 +69,35 @@ let a = 1, b = 2;
 
 # ⚙️ Functions
 
-- Keep functions short.
-- One responsibility.
-- Use explicit return types for public APIs.
-
 ```ts
-// ✅ Good
-function sum(a:number,b:number):number{
+// ✅
+function add(a:number,b:number):number{
   return a+b;
 }
 
-// ❌ Bad
-const sum = function(a:any,b:any){ return a+b; };
+// ❌
+const add=function(a:any,b:any){return a+b;}
 ```
+
+- Keep functions small.
+- Prefer declarations over function expressions.
+- Public APIs should have explicit return types.
 
 ---
 
-# 🏛️ Classes & Types
+# 🏛 Classes & Types
 
 | ✅ Prefer | ❌ Avoid |
-|-----------|----------|
-| `interface` for contracts | Overusing `any` |
-| `readonly` fields | Mutable public state |
-| `private` keyword | `#private` |
+|---|---|
+| `interface` | `any` |
+| `private` | `#private` |
+| `readonly` | Mutable public fields |
 
 ```ts
-interface User{
-  id:number;
-  name:string;
-}
+interface User { id:number; name:string; }
 
 class UserService{
-  private readonly cache = new Map();
+  private readonly cache=new Map();
 }
 ```
 
@@ -111,29 +105,27 @@ class UserService{
 
 # 📝 Naming
 
-| Element | Style |
-|---------|-------|
+| Item | Style |
+|---|---|
 | Classes | PascalCase |
 | Interfaces | PascalCase |
-| Functions | camelCase |
 | Variables | camelCase |
-| Constants | UPPER_CASE (shared constants) |
+| Functions | camelCase |
+| Constants | CONSTANT_CASE |
 
 ```ts
-// ✅ Good
+// ✅
 class UserService {}
-const userName = "Eva";
+const userName="Eva";
 
-// ❌ Bad
+// ❌
 class user_service {}
-const USERname = "";
+const USERname="";
 ```
 
 ---
 
 # 💬 Comments & JSDoc
-
-Use comments to explain **why**, not **what**.
 
 ```ts
 /**
@@ -143,48 +135,36 @@ Use comments to explain **why**, not **what**.
 export function getUser(id:number){}
 ```
 
+- Document exported APIs.
+- Explain **why**, not obvious code.
+
 ---
 
-# 🚫 Avoid
+# 🚫 Disallowed
 
 - ❌ `var`
-- ❌ `any` when a better type exists
-- ❌ `==` / `!=`
 - ❌ `require()`
 - ❌ `namespace`
-- ❌ Default exports by default
-- ❌ Throwing strings (`throw "error"`)
+- ❌ `==`
+- ❌ `any` when a better type exists
+- ❌ `throw "error"`
+- ❌ `@ts-ignore` unless justified
 
 ---
 
-# 📊 Good vs Bad
+# ✅ Quick Cheat Sheet
 
-| ✅ Good Practice | ❌ Bad Practice |
-|-----------------|----------------|
+| ✅ Do | ❌ Don't |
+|---|---|
 | `const` | `var` |
 | `===` | `==` |
-| `interface` | `any` |
-| Small functions | Large functions |
-| Named imports | `require()` |
+| `interface` | `type` for object contracts |
+| Named exports | Default exports |
+| `unknown` | `any` |
 
 ```mermaid
 flowchart TD
-Write --> TypeCheck --> Lint --> Review --> Merge
+Write-->TypeCheck-->Lint-->Review-->Merge
 ```
 
----
-
-# ✅ Quick Checklist
-
-- [x] Prefer `const`
-- [x] Use meaningful names
-- [x] Keep functions focused
-- [x] Prefer interfaces
-- [x] Avoid `any`
-- [x] Write JSDoc for exported APIs
-- [x] Use named imports/exports
-- [x] Run formatter and linter
-
----
-
-> 📚 **Reference:** https://google.github.io/styleguide/tsguide.html
+> 📚 Reference: https://google.github.io/styleguide/tsguide.html
