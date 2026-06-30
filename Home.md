@@ -22,9 +22,9 @@ Name | ID
 
 (Nirob Mondal) | (357)
 
-(Md Najmus Islam Jesan) | ()
+(Md Najmus Islam Jesan) | (363)
 
-(Aung Sing Marma) | ()
+(Aung Sing Marma) | (377)
 
 (Joyti Pal)  | (391)
 
