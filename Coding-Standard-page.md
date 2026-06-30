@@ -159,7 +159,6 @@ class UserService{
 }
 ```
 
----
 
 # 🧩 Arrays & Objects
 
@@ -171,7 +170,7 @@ class UserService{
 
 ---
 
-# 📝 Naming
+# 📝 Naming Convention
 
 | Element | Convention |
 |---|---|
@@ -201,6 +200,7 @@ function process(user: User): void {
   save(user);
 }
 ```
+
 # 👥 Member Ordering
 
 Recommended order:
@@ -230,9 +230,6 @@ class UserService{
 }
 ```
 
----
-
----
 
 # 💬 Comments & TSDoc
 
