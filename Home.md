@@ -34,7 +34,7 @@ Name | ID
 <hr>
 <h2>🔗 Resources</h2>
 <ul>
-<li><a href="https://claude.ai/chat/50897b80-1f15-4c0e-9301-c3432671903d#">GitHub Repository</a> <em>([link your repo here](https://github.com/Eva2992/Smart_Schedular/wiki/Home))</em></li>
+<li><a href="https://claude.ai/chat/50897b80-1f15-4c0e-9301-c3432671903d#">GitHub Repository</a> <em>([https://github.com/Eva2992/Smart_Schedular](https://github.com/Eva2992/Smart_Schedular/wiki/Home))</em></li>
 <li><a href="https://claude.ai/chat/50897b80-1f15-4c0e-9301-c3432671903d#">Project Board</a></li>
 <li><a href="https://claude.ai/chat/50897b80-1f15-4c0e-9301-c3432671903d#">Figma Design</a></li>
 </ul>
