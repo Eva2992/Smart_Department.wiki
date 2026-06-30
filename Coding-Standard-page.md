@@ -184,7 +184,57 @@ class UserService{
 
 ---
 
-# 💬 Comments & JSDoc
+# 📐 Layout Conventions
+
+- One statement per line.
+- Keep files small.
+- Leave one blank line between top-level declarations.
+- Avoid deep nesting.
+- Prefer early returns.
+
+```ts
+function process(user: User): void {
+  if (!user.active) {
+    return;
+  }
+
+  save(user);
+}
+```
+# 👥 Member Ordering
+
+Recommended order:
+
+1. Static fields
+2. Static methods
+3. Public fields
+4. Protected fields
+5. Private fields
+6. Constructor
+7. Public methods
+8. Protected methods
+9. Private methods
+
+```ts
+class UserService{
+  static readonly VERSION="1.0";
+  public readonly name:string;
+  private readonly cache=new Map();
+
+  constructor(name:string){
+    this.name=name;
+  }
+
+  public getUser(){}
+  private loadCache(){}
+}
+```
+
+---
+
+---
+
+# 💬 Comments & TSDoc
 
 > **Must** document exported APIs.
 
