@@ -1,9 +1,10 @@
 # Meeting Agenda 2
  
 ## 📅 Date/Location
-*[Add Date]* at *[Add Time]* in *[Add Location]*
- 
----
+**Date:** *1/4/2026*  
+**Time:** *7.00 pm*  
+**Location:** *Google Meet*
+
  
 ## 👥 Teams & Focus Areas
  
@@ -14,38 +15,91 @@
  
 ---
  
-## 🔔 Information Updates/Reminders
-- Each team completed independent research on their assigned topic prior to this meeting.
-- Final decisions on both topics to be taken by the end of this meeting.
+## 🎯 Meeting Objectives
+
+- Review the research conducted by both teams.
+- Evaluate documentation approaches suitable for a TypeScript project.
+- Compare TypeScript coding standards and best practices.
+- Finalize a unified coding standard and documentation tool for the project.
+
+---
+
+## 🔔 Updates
+
+- Both teams completed independent research before the meeting.
+- Team members shared examples and resources supporting their recommendations.
+- The meeting focused on selecting standards that would be followed throughout the project.
+
 ---
  
 ## 🔍 Research Presented
- 
-**📄 Documentation Tool (Team 1):** Findings on suitable documentation tools, compared for ease of use, integration, and team familiarity.
- 
-**🧩 Coding Standard (Team 2):** Findings on established coding standards, compared for readability, maintainability, and ease of adoption.
- 
+
+### 📄 Team 1 – TSDoc Documentation Standard
+
+**Topics Covered**
+- Introduction to TSDoc and its role in documenting TypeScript projects.
+- Standard documentation structure for functions, classes, interfaces, and modules.
+- Commonly used tags:
+  - `@param`
+  - `@returns`
+  - `@throws`
+  - `@example`
+  - `@remarks`
+- Benefits of maintaining consistent API documentation.
+- Comparison between TSDoc, inline comments, and Markdown documentation.
+
+ ---
+
+### 🧩 Team 2 – TypeScript Coding Standard
+
+**Topics Covered**
+- Recommended naming conventions for:
+  - Variables
+  - Functions
+  - Classes
+  - Interfaces
+  - Enums
+  - Files
+- Code formatting and indentation.
+- Import organization and module structure.
+- Preference for strict typing and minimizing the use of `any`.
+- Proper use of interfaces, type aliases, and enums.
+- Writing readable, maintainable, and reusable TypeScript code.
+
+
 ---
  
+## 💬 Discussion
+
+The team discussed:
+
+- Which coding conventions should be mandatory across the project.
+- How TSDoc would improve code readability and maintainability.
+- The importance of documenting all exported APIs.
+- Keeping the coding style consistent across all contributors.
+- Making future code reviews easier through standardized coding practices.
+
+---
+
 ## ⚠️ Challenges Faced
-- Limited time to complete thorough research before the meeting.
-- Narrowing multiple viable options down to a single recommendation.
-- Aligning individual team preferences with what works best for the whole project.
+
+- Team members had experience with different coding styles.
+- Selecting one documentation approach from several alternatives.
+- Ensuring the coding standard is practical for everyone to follow.
+- Learning and consistently applying TSDoc syntax.
+
 ---
  
-## ✅ Decision Needed
-- [x] Decision about the coding standard for the SWE project.
-- [x] Decision about the documentation tool for the SWE project.
----
- 
-## 📌 Final Decision
- 
+## ✅ Final Decisions
+
 | Category | Decision |
 |----------|----------|
-| **Coding Standard** | *[Finalized standard]* |
-| **Documentation Tool** | *[Finalized tool]* |
+| Programming Language | TypeScript |
+| Coding Standard | Official TypeScript Coding Best Practices |
+| Documentation Tool | TSDoc |
+
  
----
+
  
 ## 📝 General Items
 - Presentation of coding standard research by Team 2 and final decision made.
