@@ -5,13 +5,21 @@
 **Time:** *7.00 pm*  
 **Location:** *Google Meet*
 
+## 👤 Meeting Roles
+
+| Role | Name |
+|------|------|
+| **Meeting Chair** | *Fateema Binti Taher Eva* |
+| **Note Taker** | *Aung Sing Marma* |
+
+---
  
 ## 👥 Teams & Focus Areas
  
 | Team | Focus Area | Members |
 |------|------------|---------|
 | **Team 1** | 📄 Documentation Tool | Nirob Mondal, Jyoti Pal, Nazmul Islam Jesan |
-| **Team 2** | 🧩 Coding Standard | Fateema Binti Taher Eva, Aung Sing Marma, Md Ali-Mizan Akhon |
+| **Team 2** | 🧩 Coding Standard | Fateema Binti Taher Eva, Aung Sing Marma, Md Al-Mizan Akhon |
  
 ---
  
