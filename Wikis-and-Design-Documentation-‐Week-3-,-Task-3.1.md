@@ -1,14 +1,21 @@
 **Project:** JUDCRS — Smart Scheduler Management System  
 
 ## Flowchart 1 
+### Feature: Login Flowchart
+ 
+<hr>
+
+<p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/login_flow.png" alt="Login Flowchart"></p>
+
+
+## Flowchart 2 
 ### Feature: Conflict Detection and Final Exam Scheduling Flowchart
  
-
 <hr>
 
 <p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Final_Exam_schedule_Eva.png" alt="Meeting Agenda 01"></p>
 
-## Flowchart 2
+## Flowchart 3
 # Class Update & Reschedule Management
 ### Role-Based Workflow for Academic Scheduling System
 > Covers admin and faculty access — conflict checking, reschedule requests, approval queue, and automated notifications.
