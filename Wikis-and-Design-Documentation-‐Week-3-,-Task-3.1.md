@@ -23,3 +23,12 @@
 ---
 
 <img src="https://raw.githubusercontent.com/Eva2992/Smart_Schedular/main/resources2/Class_Updtate_and_rescheduling_workflow.jpeg" alt="Class Update and Reschedule Workflow" width="700">
+
+<hr>
+
+## Flowchart 4 
+### Feature: Forgot Password
+ 
+<hr>
+
+<p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/forgot_password_flow_diagram.jpeg" alt="forgot password"></p>
