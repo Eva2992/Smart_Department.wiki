@@ -16,7 +16,7 @@
 <hr>
 
 <h2>Pdf: </h>
-<a href="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Meeting_Agenda_Summary_02.pdf"></a>
+<a href="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Meeting_Agenda_Summary_02.pdf">hello</a>
 
 <h2>👥 Team Members</h2>
 
