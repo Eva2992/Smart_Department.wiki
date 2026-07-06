@@ -3,7 +3,7 @@
 ## Flowchart 1 
 ### Feature: Conflict Detection and Final Exam Scheduling Flowchart
  
-(https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Final_Exam_schedule_Eva.png)
- 
----
 
+<hr>
+<h2>Agenda</h2>
+<p><img src="https://raw.githubusercontent.com/Eva2992/Smart_Schedular/main/resources2/meeting_01.png" alt="Meeting Agenda 01"></p></body></html>
