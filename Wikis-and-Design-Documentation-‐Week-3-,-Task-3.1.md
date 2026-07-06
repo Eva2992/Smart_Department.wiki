@@ -8,9 +8,10 @@
 
 <p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Final_Exam_schedule_Eva.png" alt="Meeting Agenda 01"></p></body></html>
 
-
 # Class Update & Reschedule Management
 ### Role-Based Workflow for Academic Scheduling System
 > Covers admin and faculty access — conflict checking, reschedule requests, approval queue, and automated notifications.
 
-<p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Class_Updtate_and_rescheduling_workflow.jpeg"></p></body></html>
+---
+
+![Class Update & Reschedule Workflow](https://raw.githubusercontent.com/Eva2992/Smart_Schedular/main/resources2/Class_Updtate_and_rescheduling_workflow.jpeg)
