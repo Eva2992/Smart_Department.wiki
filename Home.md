@@ -14,6 +14,10 @@
 <li>Support conflict detection in scheduling</li>
 </ul>
 <hr>
+
+<h2>Pdf: </h>
+<a href="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Meeting_Agenda_Summary_02.pdf"></a>
+
 <h2>👥 Team Members</h2>
 
 Name | ID
