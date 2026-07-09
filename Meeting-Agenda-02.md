@@ -26,9 +26,10 @@
 ## 🎯 Meeting Objectives
 
 - Review the research conducted by both teams.
-- Evaluate documentation approaches suitable for a TypeScript project.
-- Compare TypeScript coding standards and best practices.
-- Finalize a unified coding standard and documentation tool for the project.
+- Finalize **documentation Tools** approaches suitable for a TypeScript project.
+
+- Finalize a unified **coding standard** and documentation tool for the project.
+- Finalize Architecture Pattern -MVC (Model , Controller and View )
 
 ---
 
@@ -37,6 +38,7 @@
 - Both teams completed independent research before the meeting.
 - Team members shared examples and resources supporting their recommendations.
 - The meeting focused on selecting standards that would be followed throughout the project.
+- Finalized Architecture Pattern -MVC
 
 ---
  
@@ -74,6 +76,7 @@
 - Proper use of interfaces, type aliases, and enums.
 - Writing readable, maintainable, and reusable TypeScript code.
 
+###  Architecture Pattern - MVC (Model , Controller and View )
 
 ---
  
@@ -105,6 +108,7 @@ The team discussed:
 | Programming Language | TypeScript |
 | Coding Standard | Official TypeScript Coding Best Practices |
 | Documentation Tool | TSDoc |
+| Architecture Pattern | MVC  |
 
  
 
