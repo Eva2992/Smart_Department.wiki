@@ -44,10 +44,10 @@
  
 ## 🔍 Research Presented
 
-### 📄 Team 1 – TSDoc Documentation Standard
+### 📄 Team 1 – TypeDoc Documentation Standard
 
 **Topics Covered**
-- Introduction to TSDoc and its role in documenting TypeScript projects.
+- Introduction to TypeDoc and its role in documenting TypeScript projects.
 - Standard documentation structure for functions, classes, interfaces, and modules.
 - Commonly used tags:
   - `@param`
@@ -56,7 +56,7 @@
   - `@example`
   - `@remarks`
 - Benefits of maintaining consistent API documentation.
-- Comparison between TSDoc, inline comments, and Markdown documentation.
+- Comparison between TypeDoc, inline comments, and Markdown documentation.
 
  ---
 
@@ -85,7 +85,7 @@
 The team discussed:
 
 - Which coding conventions should be mandatory across the project.
-- How TSDoc would improve code readability and maintainability.
+- How TypeDoc would improve code readability and maintainability.
 - The importance of documenting all exported APIs.
 - Keeping the coding style consistent across all contributors.
 - Making future code reviews easier through standardized coding practices.
@@ -97,7 +97,7 @@ The team discussed:
 - Team members had experience with different coding styles.
 - Selecting one documentation approach from several alternatives.
 - Ensuring the coding standard is practical for everyone to follow.
-- Learning and consistently applying TSDoc syntax.
+- Learning and consistently applying TypeDoc syntax.
 
 ---
  
@@ -107,7 +107,7 @@ The team discussed:
 |----------|----------|
 | Programming Language | TypeScript |
 | Coding Standard | Official TypeScript Coding Best Practices |
-| Documentation Tool | TSDoc |
+| Documentation Tool | TypeDoc |
 | Architecture Pattern | MVC  |
 
  
