@@ -44,3 +44,11 @@
 <hr>
 
 <p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Result%20generation.png" alt="Result Generation Flowchart"></p>
+
+
+## Flowchart 6
+### Feature: Class Routine Management
+
+<hr>
+
+<p><img src="https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/Class_Routine_Management.jpeg"></p>
