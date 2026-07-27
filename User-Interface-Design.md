@@ -6,7 +6,7 @@ The following figures illustrate the major user interface screens of the Smart C
 
 ## 1. Login / Registration Page
 
-![Login / Registration](resources2/UI_Design_pages/Login_Reg_Page.png)
+![Login / Registration](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources2/UI_Design_pages/Login_Reg_Page.png)
 
 **Figure 1.** Login and Registration Interface.
 
@@ -14,7 +14,7 @@ The following figures illustrate the major user interface screens of the Smart C
 
 ## 2. Student Dashboard
 
-![Student Dashboard](resources2/UI_Design_pages/Student_dashboard.png)
+![Student Dashboard](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources2/UI_Design_pages/Student_dashboard.png)
 
 **Figure 2.** Student Dashboard Interface.
 
@@ -22,7 +22,7 @@ The following figures illustrate the major user interface screens of the Smart C
 
 ## 3. Teacher Dashboard
 
-![Teacher Dashboard](resources2/UI_Design_pages/Teacher_Dashboard.png)
+![Teacher Dashboard](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources2/UI_Design_pages/Teacher_Dashboard.png)
 
 **Figure 3.** Teacher Dashboard Interface.
 
@@ -30,6 +30,6 @@ The following figures illustrate the major user interface screens of the Smart C
 
 ## 4. Admin Dashboard
 
-![Admin Dashboard](resources2/UI_Design_pages/Admin_DashBoard.png)
+![Admin Dashboard](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources2/UI_Design_pages/Admin_DashBoard.png)
 
 **Figure 4.** Admin Dashboard Interface.
