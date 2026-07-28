@@ -116,7 +116,7 @@ const calculateTotal=function(price:any,tax:any){
 ```
 
 ---
-## 5. Language Features — Variables
+## Language Features — Variables
  
 ### Use `const` and `let`, Never `var`
  
