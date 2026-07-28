@@ -346,7 +346,7 @@ Write-->TypeCheck-->Lint-->CodeReview-->Merge
 |------|--------|-------|
 | ES Modules | `const` | `var` |
 | Named exports | Small functions | `any` |
-| JSDoc exports | Interfaces | Default exports |
+| TSDoc exports | Interfaces | Default exports |
 | `===` | `readonly` | `require()` |
 
 ---
@@ -358,7 +358,7 @@ Write-->TypeCheck-->Lint-->CodeReview-->Merge
 - [x] Keep functions small
 - [x] Prefer interfaces
 - [x] Avoid `any`
-- [x] Write JSDoc for exported APIs
+- [x] Write TSDoc for exported APIs
 - [x] Use `===`
 - [x] Use `readonly` where possible
 - [x] Run formatter and linter
