@@ -9,7 +9,7 @@
 
 ---
 
-# 📑 Table of Contents
+#  Table of Contents
 
 1.  Core Principles
 2.  Imports & Exports
@@ -29,9 +29,9 @@ Readable-->Consistent-->Maintainable-->Reliable
 
 ---
 
-# 🎯 Core Principles
+#  Core Principles
 
-> 💡 **Must** write code that is easy to read before trying to make it clever.
+>  **Must** write code that is easy to read before trying to make it clever.
 
 | ✅ Prefer | ❌ Avoid |
 |-----------|----------|
@@ -42,7 +42,7 @@ Readable-->Consistent-->Maintainable-->Reliable
 
 ---
 
-# 📦 Imports & Exports
+#  Imports & Exports
 
 > **Must** use ES Modules. **Should** prefer named imports/exports.
 
@@ -73,7 +73,7 @@ export default class Service {}
 
 ---
 
-# 🔤 Variables
+# Variables
 
 > **Should** default to `const`. **Avoid** `var`.
 
@@ -90,7 +90,7 @@ let retries = 0;
 
 ---
 
-# ⚙️ Functions
+#  Functions
 
 > **Must** keep functions focused. **Should** use explicit return types for public APIs.
 
