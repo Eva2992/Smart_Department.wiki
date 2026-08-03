@@ -20,9 +20,8 @@ This page contains the **Software Requirements Specification (SRS)** document fo
 - System Scope & Objectives
 - Functional Requirements
 - Non-Functional Requirements
-- Use Case Diagrams
-- System Architecture
-- Constraints & Assumptions
+- User Stories
+
 
 ---
 
