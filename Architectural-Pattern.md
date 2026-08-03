@@ -119,12 +119,12 @@ This means, for example, a UI change to the Admin dashboard won't touch the conf
  
 ## 5. Example: Rescheduling a Class
  
-1. Teacher picks a class and a new date/time/room (**View**).
-2. `ClassController` checks the teacher owns that class (**Controller**).
-3. Controller passes the request to the `ClassSchedule` **Model**.
-4. Model checks for room, teacher, and batch conflicts.
-5. No conflict → class updates, and `NotificationController` alerts affected students.
-6. Conflict found → a descriptive error is returned instead.
+- Teacher picks a class and a new date/time/room (**View**).
+- `ClassController` checks the teacher owns that class (**Controller**).
+- Controller passes the request to the `ClassSchedule` **Model**.
+- Model checks for room, teacher, and batch conflicts.
+- No conflict → class updates, and `NotificationController` alerts affected students.
+- Conflict found → a descriptive error is returned instead.
 ## 6. Benefits
  
 - **Separation of concerns** — UI, business rules, and data stay independent
