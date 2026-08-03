@@ -82,6 +82,7 @@ Managing class schedules, faculty assignments, and room allocations manually is 
 |------|-------------|
 | [[Home](https://claude.ai/chat/Home)](Home) | Project overview and team info |
 | [[Coding Standard](https://claude.ai/chat/Coding-Standard)](Coding-Standard) | React coding conventions and guidelines |
+| [[SRS]](SRS) | Software Requirements Specification document |
 
 ---
 
