@@ -1,81 +1,60 @@
-<html><head></head><body><h1> Smart Department </h1>
-<p>Welcome to the official wiki for <strong>Smart Department</strong> — a web-based application built to automate  the JUCSE Scheduling and Routine Management and simplify course scheduling and routine management for the Department of Computer Science and Engineering, Jahangirnagar University.</p>
-<hr>
-<h2> Project Overview</h2>
-<p>Managing class schedules, faculty assignments, and room allocations manually is time-consuming and error-prone. This project aims to solve that with a modern, efficient digital platform.</p>
+# Smart Department
 
-<hr>
-<h2> Goals</h2>
-<ul>
-<li>Automate weekly class routine generation</li>
-<li>Manage faculty assignments and availability</li>
-<li>Handle room/lab allocations</li>
-<li>Provide separate dashboards for Admin, Faculty, and Students</li>
-<li>Support conflict detection in scheduling</li>
-</ul>
-<hr>
-
-
-<h2>Team Members</h2>
-
-Name | ID
-
-(Md AL-Mizan Akon) | (349)
-
-(Nirob Mondal) | (357)
-
-(Md Najmus Islam Jesan) | (363)
-
-(Aung Sing Marma) | (377)
-
-(Joyti Pal)  | (391)
-
-(Fateema Binti Taher Eva ) | (403)
-
-
-
-Welcome to the official wiki for **JUCSE Scheduling and Routine Management** — a web-based application built to automate and simplify course scheduling and routine management for the Department of Computer Science and Engineering, Jahangirnagar University.
+> A web-based platform designed to digitize and streamline the academic operations of the Department of Computer Science and Engineering (CSE), Jahangirnagar University, Savar, Dhaka-1342, Bangladesh.
 
 ---
 
-##  Project Overview
+## Project Overview
 
-Managing class schedules, faculty assignments, and room allocations manually is time-consuming and error-prone. This project aims to solve that with a modern, efficient digital platform.
+The CSE department currently manages academic scheduling, classroom allocation, class tracking, Class Test (CT) scheduling, result management, and resource distribution through manual or semi-manual processes. These traditional methods lead to scheduling conflicts, inefficient resource utilization, communication gaps, and the absence of a centralized academic information system.
 
-**Tech Stack:**
-- **Frontend:** React.js
-- **Backend:** Node.js / TypesScript *(TBD)*
-- **Database:** PostgreSQL / MongoDB *(TBD)*
-- **Version Control:** Git & GitHub
+**Smart Department** addresses these challenges by providing a unified digital platform with role-based access control, enabling:
+
+- **Administrators** — Allocate classrooms and labs for the entire semester while avoiding scheduling conflicts.
+- **Teachers** — Manage class schedules, attendance, class tests, assignments, and assessments.
+- **Class Representatives (CRs)** — Upload academic resources, notices, and class test results for students.
+- **Students** — Access personalized class schedules, classroom info, examination results, CT marks, and study materials from a single portal.
 
 ---
 
 ## Goals
 
-- Automate weekly class routine generation
-- Manage faculty assignments and availability
-- Handle room/lab allocations
-- Provide separate dashboards for Admin, Faculty, and Students
-- Support conflict detection in scheduling
+- Generate and manage class routines efficiently
+- Schedule examinations and allocate classrooms with conflict detection
+- Publish assignments, notices, and academic resources
+- Reduce scheduling conflicts through centralized management
+- Provide real-time access to academic information via role-specific dashboards
+- Improve communication among students, teachers, CRs, and administrators
+- Support semester and batch lifecycle management
 
 ---
 
+## Tech Stack
 
-
-
----
-
-##  Wiki Pages
-
-| Page | Description |
-|------|-------------|
-| [[Home](https://claude.ai/chat/Home)](Home) | Project overview and team info |
-| [[Coding Standard](https://claude.ai/chat/Coding-Standard)](Coding-Standard) | React coding conventions and guidelines |
-| [[SRS]](SRS) | Software Requirements Specification document |
-
----
-
+| Layer | Technology |
+|-------|------------|
+| **Frontend** | React (v18+) with TypeScript |
+| **Backend** | Node.js with TypeScript |
+| **Database** | PostgreSQL (v14+) + Prisma ORM |
+| **Authentication** | JWT + bcrypt + Email Verification |
+| **Frontend Hosting** | Vercel |
+| **Backend Hosting** | Render |
+| **Database Hosting** | Neon DB (Serverless PostgreSQL) |
+| **Version Control** | Git & GitHub |
 
 ---
 
-*Last updated by the JUCSE Scheduling Team*
+## Contributors
+
+| Name | ID |
+|------|-----|
+| Md AL-Mizan Akon | 349 |
+| Nirob Mondal | 357 |
+| Md Najmus Islam Jesan | 363 |
+| Aung Sing Marma | 377 |
+| Joyti Pal | 391 |
+| Fateema Binti Taher Eva | 403 |
+
+---
+
+*Last updated: August 2026*
