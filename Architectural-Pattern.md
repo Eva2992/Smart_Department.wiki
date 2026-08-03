@@ -10,7 +10,21 @@ Smart Department has four user roles (Student, CR, Teacher, Admin) and relies he
 - **View** — the UI, built in React + TypeScript, with role-specific dashboards
 - **Controller** — the middle layer: authenticates requests (JWT), handles input, calls the Model, returns data to the View
 This means, for example, a UI change to the Admin dashboard won't touch the conflict-detection logic, and vice versa.
- 
+### (vs. Other Patterns)
+
+| Pattern | Why Not Chosen |
+|----------|----------------|
+| **MVVM** | Built for data-binding-heavy desktop/mobile UIs; adds unnecessary complexity for a REST-based web application. |
+| **Microservices** | Overkill for a single-department system with a small development team. MVC already provides modular separation without the operational and deployment overhead. |
+| **Layered (N-tier) Only** | Separates application layers but does not clearly distinguish request handling from UI rendering like MVC's Controller. |
+
+### Why MVC Fits Smart Department
+
+- **Reusable Business Logic:** Conflict-detection logic (room, teacher, and batch scheduling) is shared across multiple modules (Routine, Class, CT, and Exam). MVC keeps this logic in a single **Model** layer, preventing code duplication.
+- **Parallel Development:** The separation between **React (View)** and **Express (Controller)** enables frontend and backend developers to work independently.
+- **Technology Compatibility:** MVC aligns naturally with the existing technology stack (**React + Express + Prisma**) without requiring additional infrastructure or architectural complexity.
+- **Scalability:** Simple and maintainable for a single-team academic project while allowing future expansion (such as supporting multiple departments) without requiring a complete architectural redesign.
+
 ## 2. MVC Architecture
  
 ```
