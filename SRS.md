@@ -2,7 +2,7 @@
 
 ## 📌 Overview
 
-This page contains the **Software Requirements Specification (SRS)** document for the **JUCSE Scheduling and Routine Management** project. The SRS outlines all functional and non-functional requirements, system features, and constraints for the application.
+This page contains the **Software Requirements Specification (SRS)** document for the **Smart Department** project. The SRS outlines all functional and non-functional requirements, system features, and constraints for the application.
 
 ---
 
