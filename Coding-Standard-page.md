@@ -1,366 +1,221 @@
-#  TypeScript Coding Standards
-
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript)
-![Google Style Guide](https://img.shields.io/badge/Inspired%20by-Google%20TypeScript%20Style%20Guide-blue?style=for-the-badge)
-
-> A concise GitHub Wiki guide inspired by the Google TypeScript Style Guide using **RFC 2119** terminology.
->
-> **Must** = Required • **Should** = Recommended • **Avoid** = Discouraged • **May** = Optional
-
+# TypeScript Coding Standards
+ 
+A short, practical style guide for writing TypeScript on this project, loosely based on Google's TypeScript Style Guide.
+ 
+We use three levels of guidance: **must** (non-negotiable), **should** (do it unless you have a good reason not to), and **avoid** (discouraged, but not banned).
+ 
 ---
-
-#  Table of Contents
-
-1.  Core Principles
-2.  Imports & Exports
-3. Variables
-4.  Functions
-5.  Classes & Types
-6.  Arrays & Objects
-7.  Naming
-8.  Comments & JSDoc
-9.  Disallowed Features
-10.  Quick Checklist
-
-```mermaid
-flowchart LR
-Readable-->Consistent-->Maintainable-->Reliable
-```
-
+ 
+## Core Principle
+ 
+Write code that's easy to read before you try to make it clever. Prefer strong typing over `any`, small focused files over large ones, and explicit APIs over hidden behavior.
+ 
 ---
-
-#  Core Principles
-
->  **Must** write code that is easy to read before trying to make it clever.
-
-| ✅ Prefer | ❌ Avoid |
-|-----------|----------|
-| Readability | Clever tricks |
-| Strong typing | Excessive `any` |
-| Small modules | Large files |
-| Explicit APIs | Hidden behavior |
-
----
-
-#  Imports & Exports
-
-> **Must** use ES Modules. **Should** prefer named imports/exports.
-
-### Best Practices
-
-- Use `import type` for type-only imports.
-- Prefer named exports.
-- Avoid `default` exports except for third-party compatibility.
-- Never use `require()` or `namespace`.
-
-### ✅ Good
-
+ 
+## Imports & Exports
+ 
+Use ES Modules everywhere. Prefer named imports and exports over default exports — they're easier to refactor and search for. Never use `require()` or `namespace`.
+ 
 ```ts
+// Good
 import type { User } from "./types";
 import { UserService } from "./service";
-
+ 
 export class AccountService {}
-export function createUser() {}
-```
-
-### ❌ Bad
-
-```ts
+ 
+// Avoid
 const service = require("./service");
-namespace App {}
 export default class Service {}
 ```
-
----
-
-# Variables
-
-> **Should** default to `const`. **Avoid** `var`.
-
-| ✅ Good Practice | ❌ Bad Practice |
-|---|---|
-| `const` by default | `var` |
-| One declaration per line | `let a=1,b=2` |
-| Initialize immediately | Use before declaration |
-
+ 
+If you're pulling in a lot of symbols from one large API, a namespace import is fine:
+ 
 ```ts
+import * as tableview from "./tableview";
+```
+ 
+But for a handful of well-known symbols (like test helpers), named imports read better:
+ 
+```ts
+import { describe, it, expect } from "./testing";
+```
+ 
+---
+ 
+## Variables
+ 
+Default to `const`. Use `let` only when a variable genuinely needs to be reassigned. Never use `var` — it's function-scoped and causes subtle bugs. One declaration per line.
+ 
+```ts
+// Good
 const apiUrl = "...";
 let retries = 0;
+ 
+// Avoid
+var foo = someValue;
+let a = 1, b = 2;
 ```
-
+ 
 ---
-
-#  Functions
-
-> **Must** keep functions focused. **Should** use explicit return types for public APIs.
-
-- Prefer function declarations.
-- Use arrow functions for callbacks.
-- Use rest parameters instead of `arguments`.
-- Use default parameter values without side effects.
-
-### ✅ Good
-
+ 
+## Functions
+ 
+Keep functions small and focused on one thing. Use explicit return types on public/exported functions so the API is self-documenting. Prefer function declarations for top-level functions and arrow functions for callbacks.
+ 
 ```ts
-function calculateTotal(price:number,tax:number):number{
-  return price+tax;
+// Good
+function calculateTotal(price: number, tax: number): number {
+  return price + tax;
 }
-```
-
-### ❌ Bad
-
-```ts
-const calculateTotal=function(price:any,tax:any){
-  return price+tax;
+ 
+// Avoid
+const calculateTotal = function (price: any, tax: any) {
+  return price + tax;
 };
 ```
-
----
-## Language Features — Variables
- 
-### Use `const` and `let`, Never `var`
- 
-- **Always** use `const` or `let`.
-- **Default to `const`** — use `let` only when the variable needs to be reassigned.
-- **Never** use `var` — it is function-scoped and causes subtle bugs.
-- Declare **one variable per declaration** — no `let a = 1, b = 2;`.
-- Variables **must not** be used before their declaration.
-```ts
-// ✅ Good
-const foo = otherValue;  // Never changes
-let bar = someValue;     // Will be reassigned later
- 
-// ❌ Bad
-var foo = someValue;     // Function-scoped, avoid
-let a = 1, b = 2;        // Multiple declarations
-```
  
 ---
-
-#  Classes & Types
-
-> **Should** prefer interfaces for object contracts.
-
-| ✅ Good Practice | ❌ Bad Practice |
-|---|---|
-| `interface` | `type Foo = any` |
-| `private` | `#private` |
-| `readonly` | Mutable public fields |
-| Parameter properties | Boilerplate constructors |
-
+ 
+## Classes & Types
+ 
+Prefer `interface` for describing object shapes. Keep fields `private` and `readonly` by default, and only widen access when something actually needs it.
+ 
 ```ts
 interface User {
-  id:number;
-  name:string;
+  id: number;
+  name: string;
 }
-
-class UserService{
-  private readonly cache=new Map();
+ 
+class UserService {
+  private readonly cache = new Map();
 }
 ```
-
-
-#  Arrays & Objects
-
-- Use `[]` and `{}` literals.
-- Avoid `new Array()` and `Object()`.
-- Prefer `for...of` for arrays.
-- Prefer `Object.keys()`, `Object.entries()` for objects.
-- Only spread iterable/object values.
-
+ 
+**Member order:** static fields → static methods → public fields → protected fields → private fields → constructor → public methods → protected methods → private methods.
+ 
 ---
-
-#  Naming Convention
-
+ 
+## Arrays & Objects
+ 
+Use `[]` and `{}` literals, not `new Array()` or `new Object()`. Prefer `for...of` over `for...in` for arrays, and `Object.keys()` / `Object.entries()` for objects.
+ 
+---
+ 
+## Naming
+ 
 | Element | Convention |
 |---|---|
-| Class | PascalCase |
-| Interface | PascalCase |
-| Function | camelCase |
-| Variable | camelCase |
-| Constant | CONSTANT_CASE |
-| File | snake_case |
-
+| Class / Interface | `PascalCase` |
+| Function / Variable | `camelCase` |
+| Constant | `CONSTANT_CASE` |
+| File | `snake_case` |
+ 
 ---
-
-#  Layout Conventions
-
-- One statement per line.
-- Keep files small.
-- Leave one blank line between top-level declarations.
-- Avoid deep nesting.
-- Prefer early returns.
-
+ 
+## Layout
+ 
+One statement per line. Keep files small. Leave a blank line between top-level declarations. Prefer early returns over deep nesting.
+ 
 ```ts
 function process(user: User): void {
   if (!user.active) {
     return;
   }
-
   save(user);
 }
 ```
-
-# Member Ordering
-
-Recommended order:
-
-1. Static fields
-2. Static methods
-3. Public fields
-4. Protected fields
-5. Private fields
-6. Constructor
-7. Public methods
-8. Protected methods
-9. Private methods
-
-```ts
-class UserService{
-  static readonly VERSION="1.0";
-  public readonly name:string;
-  private readonly cache=new Map();
-
-  constructor(name:string){
-    this.name=name;
-  }
-
-  public getUser(){}
-  private loadCache(){}
-}
-```
-
-
-#  Comments & TSDoc
-
-> **Must** document exported APIs.
-
+ 
+---
+ 
+## Comments
+ 
+Document every exported function or class with a short TSDoc comment. Focus comments on *why* something is done, not what the code obviously does.
+ 
 ```ts
 /**
  * Returns a user by ID.
  * @param id User identifier.
  */
-export function getUser(id:number){}
-```
-
-Explain **why**, not what obvious code does.
-
----
-# 📝 Namespace vs. Named Imports
-- **Prefer named imports** for symbols used frequently or with clear standalone names.
-- **Prefer namespace imports** when using many different symbols from a large API.
-```ts
-// ✅ Good — namespace import for large API
-import * as tableview from './tableview';
-let item: tableview.Item | undefined;
- 
-// ❌ Bad — long aliased named imports for the same thing
-import {Item as TableviewItem, Header as TableviewHeader} from './tableview';
-```
- 
-```ts
-// ✅ Good — named imports for well-known test helpers
-import {describe, it, expect} from './testing';
- 
-// ❌ Bad — namespace adds noise for common functions
-import * as testing from './testing';
-testing.describe('foo', () => { testing.it('bar', () => { ... }); });
-```
-# Modules vs. Namespaces
-- Code **must** use ES module imports/exports (`import`/`export`).
-- Code **must not** use the `namespace Foo { }` construct (except to interface with third-party code).
-- Code **must not** use `require()` — use ES6 `import` syntax.
-```ts
-// ❌ Bad
-namespace Rocket { function launch() { ... } }
-/// <reference path="..."/>
-import x = require('mydep');
- 
-// ✅ Good
-import {launch} from './rocket';
+export function getUser(id: number) {}
 ```
  
 ---
-#  Exception Handling
  
-- **Always** use `new Error()` when throwing — not `throw 'string'` or `Error()` without `new`.
-- **Only throw** instances of `Error` or its subclasses (non-Error throws produce no stack trace).
-- Empty catch blocks **must** include a comment explaining why no action is taken.
-- Keep try blocks focused — move non-throwable code outside the try block.
+## Error Handling
+ 
+Always throw `Error` (or a subclass) with `new` — never throw a plain string. Non-`Error` throws lose their stack trace.
+ 
 ```ts
-// ✅ Good
-throw new Error('Something went wrong.');
-class MyError extends Error {}
-throw new MyError('custom error');
+// Good
+throw new Error("Something went wrong.");
  
-// ❌ Bad
-throw 'oh noes!';   // No stack trace
-throw Error('...');  // Inconsistent with how objects are instantiated
+// Avoid
+throw "oh noes!";
+throw Error("...");
 ```
  
-### Type & Non-Nullability Assertions
+If a catch block intentionally does nothing, leave a comment explaining why.
  
-Avoid `x as Foo` and `y!` without an explicit reason. Prefer runtime checks.
+For type assertions, prefer a runtime check over `as`:
  
 ```ts
-// ✅ Good — runtime check
-if (x instanceof Foo) { x.foo(); }
-if (y) { y.bar(); }
+// Good
+if (x instanceof Foo) { 
+  x.foo(); 
+}
  
-// Acceptable when reason is clear
-// x is a Foo, because ...
+// Only when you're sure, and the reason is clear
 (x as Foo).foo();
 ```
  
-- Always use `as` syntax for type assertions (not angle brackets `<Foo>x`).
-- For double assertions, use `unknown` as the intermediate type (not `any` or `{}`).
-- Use type annotations (`: Foo`) on object literals, not type assertions (`as Foo`).
 ---
  
-## 10. Type System
+## Avoid These
  
-
-# Disallowed Features
-
-| ❌ Avoid | ✅ Use Instead |
+| Instead of | Use |
 |---|---|
 | `var` | `const` / `let` |
 | `==` | `===` |
 | `require()` | `import` |
 | `namespace` | ES Modules |
-| `any` | `unknown` / interfaces |
+| `any` | `unknown` or a proper interface |
 | `throw "error"` | `throw new Error()` |
 | `for...in` on arrays | `for...of` |
 | `new String()` | `string` |
-
-```mermaid
-flowchart TD
-Write-->TypeCheck-->Lint-->CodeReview-->Merge
-```
-
+ 
 ---
+ 
+## Quick Checklist
+ 
+- `const` by default
+- Named imports/exports
+- Small, focused functions
+- Interfaces over loose types
+- No `any`
+- TSDoc on exported APIs
+- `===`, not `==`
+- `readonly` where it makes sense
+- Formatter and linter run before commit
+> Reference: [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html)
 
-#  Cheat Sheet
 
-| Must | Should | Avoid |
-|------|--------|-------|
-| ES Modules | `const` | `var` |
-| Named exports | Small functions | `any` |
-| TSDoc exports | Interfaces | Default exports |
-| `===` | `readonly` | `require()` |
+## Formatting — Prettier
 
----
+We use **Prettier** to automatically format all TypeScript and React code on save and during CI, ensuring a consistent code style without debates over spacing, quotes, or semicolons.
 
-# ✅ Quick Checklist
+### Why Prettier (vs. Other Options)
 
-- [x] Use `const` by default
-- [x] Prefer named imports/exports
-- [x] Keep functions small
-- [x] Prefer interfaces
-- [x] Avoid `any`
-- [x] Write TSDoc for exported APIs
-- [x] Use `===`
-- [x] Use `readonly` where possible
-- [x] Run formatter and linter
+| Option | Why Not Chosen |
+|----------|----------------|
+| **ESLint Stylistic Rules** | Can enforce coding style but does not automatically rewrite code. Developers must manually fix formatting violations. |
+| **Manual Style Guide Only** | Depends on developers remembering formatting rules and reviewers checking them in every pull request, making the process slow and inconsistent. |
+| **EditorConfig Alone** | Handles only basic formatting (indentation, line endings, etc.) but does not enforce quotes, line wrapping, trailing commas, or other style conventions. |
+| **No Formatter** | Leads to inconsistent code style, noisy pull requests, and unnecessary discussions about whitespace and formatting. |
 
-> **Reference:** https://google.github.io/styleguide/tsguide.html
+### Why Prettier Fits Our Project
+
+- **Opinionated and Zero-Configuration:** Eliminates debates over coding style by enforcing a single, consistent format.
+- **Automatic Formatting:** Runs on save and through pre-commit hooks, ensuring code is properly formatted before review.
+- **Works with ESLint:** Prettier focuses on **formatting**, while ESLint focuses on **code quality and correctness**, avoiding rule conflicts.
+- **Strong Ecosystem Support:** Widely adopted in the TypeScript and React ecosystem, with excellent integration into editors, IDEs, and CI pipelines.
+ 
