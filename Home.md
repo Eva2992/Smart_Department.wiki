@@ -74,11 +74,6 @@ Managing class schedules, faculty assignments, and room allocations manually is 
 
 ---
 
-##  Resources
-
-- [[GitHub Repository](https://claude.ai/chat/50897b80-1f15-4c0e-9301-c3432671903d#)](#) *(link your repo here)*
-- [[Project Board](https://claude.ai/chat/50897b80-1f15-4c0e-9301-c3432671903d#)](#)
-- [[Figma Design](https://claude.ai/chat/50897b80-1f15-4c0e-9301-c3432671903d#)](#)
 
 ---
 
