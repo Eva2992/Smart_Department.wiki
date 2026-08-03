@@ -1,6 +1,6 @@
-# Project: JUDCRS — Smart Scheduler Management System  
+# Project: Smart Department
 
-## Flowchart 1 
+## Flowchart 1
 ### Feature: Login Flowchart
  
 <hr>
