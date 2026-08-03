@@ -1,16 +1,19 @@
-<html><head></head><body><h1>Architectural Pattern</h1>
-<p><strong>Project: Smart Department (JU CSE Department Academic Management System)</strong>
-<strong>Selected Architectural Pattern: Model–View–Controller (MVC)</strong></p>
-<h2>1 Description</h2>
-<p>The Model–View–Controller (MVC) architectural pattern is used in <strong>SmartDepartment</strong> to organize the application into three interconnected components: Model, View, and Controller. This separation of concerns improves code organization, maintainability, and scalability by assigning a specific responsibility to each component — which is especially important here given the system's four distinct user roles (Student, CR, Teacher, Admin) and its heavy reliance on real-time conflict detection across rooms, teachers, and batches.</p>
-<ul>
-<li><strong>Model:</strong> Manages the application's data, business rules, and database interactions — including semester/routine data, room allocation, conflict detection logic, CT and result records, and audit logging.</li>
-<li><strong>View:</strong> Represents the user interface, developed using <strong>React (v18+) with TypeScript</strong>, through which Students, CRs, Teachers, and Admins interact with the system via role-specific dashboards.</li>
-<li><strong>Controller:</strong> Acts as the intermediary between the View and the Model. It authenticates and authorizes each request (JWT + RBAC), processes user input, invokes the appropriate business logic, and returns the required data to the View.</li>
-</ul>
-<p>Using MVC ensures that changes made to one component have minimal impact on the others — for example, adding a new dashboard widget in the View does not require changes to conflict-detection logic in the Model, and vice versa.</p>
-<h2>2 MVC Architecture in SmartDepartment</h2>
-<pre><code>
+# Architectural Pattern — Smart Department
+ 
+**Pattern used:** Model–View–Controller (MVC)
+ 
+## 1. Why MVC
+ 
+Smart Department has four user roles (Student, CR, Teacher, Admin) and relies heavily on real-time conflict detection for rooms, teachers, and batches. MVC keeps these concerns separate:
+ 
+- **Model** — data, business rules, database logic (routines, room allocation, conflict detection, CT/result records, audit logs)
+- **View** — the UI, built in React + TypeScript, with role-specific dashboards
+- **Controller** — the middle layer: authenticates requests (JWT), handles input, calls the Model, returns data to the View
+This means, for example, a UI change to the Admin dashboard won't touch the conflict-detection logic, and vice versa.
+ 
+## 2. MVC Architecture
+ 
+```
 ┌───────────────────────────────────────────────────────────────┐
 │                          VIEW (Client)                        │
 │     React (TypeScript) — Student / CR / Teacher / Admin UI    │
@@ -19,7 +22,7 @@
                                 ▼
 ┌───────────────────────────────────────────────────────────────┐
 │                     CONTROLLER (server)                       │
-│  Express.js Controllers — JWT auth, RBAC, request validation, │
+│  Express.js Controllers — JWT auth, request validation, │
 │  orchestrates conflict checks, formats responses              │
 └───────────────────────────────┬───────────────────────────────┘
                                 │ business logic calls
@@ -34,11 +37,11 @@
 ┌───────────────────────────────────────────────────────────────┐
 │                     PostgreSQL Database                       │
 └───────────────────────────────────────────────────────────────┘
-</code></pre>
-<h2>3 Usage / Application</h2>
-<p>MVC is well suited to SmartDepartment because it separates the user interface from application logic and data management across a system with several distinct API surfaces (auth, routines, rooms, CTs, assignments, exams, resources, results, notifications). The frontend is built with <strong>React + TypeScript</strong>, serving as the View. The backend is built with <strong>Node.js + TypeScript and Express.js</strong>, where Controllers handle API requests and delegate to Models for business logic and <strong>PostgreSQL</strong> database operations via <strong>Prisma ORM</strong>. Communication between frontend and backend happens through RESTful, JSON-based APIs secured with <strong>JWT</strong> authentication and role-based access control, keeping responsibilities clearly separated.</p>
-<h2>4 Project Structure</h2>
-<pre><code>SmartDepartment/
+```
+
+## 3. Project Structure
+ 
+```
 ├── client/                          # View
 │   ├── src/
 │   │   ├── pages/                   # Role-specific dashboards &amp; pages
@@ -82,7 +85,7 @@
 │   │
 │   ├── middlewares/
 │   │   ├── authMiddleware.ts        # JWT verification
-│   │   └── roleMiddleware.ts        # RBAC enforcement
+│   │   └── roleMiddleware.ts 
 │   │
 │   ├── routes/
 │   │   └── index.ts
@@ -97,34 +100,29 @@
 │
 └── database/
     └── migrations/
-</code></pre>
+```
 
-MVC Component | SmartDepartment Implementation
--- | --
-Model | Prisma ORM models that encapsulate data rules and business logic (room/teacher/batch conflict detection, semester promotion, audit logging) and interact with the PostgreSQL database.
-View | React (TypeScript) pages and components providing personalized dashboards for Students, CRs, Teachers, and Admins.
-Controller | Express.js controllers that authenticate requests (JWT), enforce role-based access control, execute business logic, and communicate with models.
-
-
-<p>For SmartDepartment, MVC provides a structured development approach where the React frontend (View) remains independent of the Express backend (Controllers and Models). Interface changes — such as redesigning the Admin's room allocation matrix — do not affect conflict-detection logic, while schema or database changes can be managed independently through Prisma migrations. This modularity simplifies maintenance, testing, and future feature growth (e.g., online payments are not in scope, but department-wide expansion is anticipated per NFR-24).</p>
-<h2>5 Practical Example</h2>
-<p><strong>Scenario: Teacher Reschedules a Class to a Different Day (FR-17)</strong></p>
-<ul>
-<li>The teacher opens the "My Classes" page (<strong>View</strong>) and selects a class, specifying a new date, time slot, and (optionally) a new room.</li>
-<li>The request is received by <code>ClassController</code> (<strong>Controller</strong>), which verifies via JWT that the requester is the teacher assigned to that class (ownership check per R-02).</li>
-<li>The controller forwards the request to the <code>ClassSchedule</code> <strong>Model</strong>.</li>
-<li>The Model checks for <strong>room conflicts</strong>, <strong>teacher conflicts</strong>, and <strong>batch conflicts</strong> at the new date/time by querying related Room, User, and Batch data through Prisma (FR-14).</li>
-<li>If no conflict exists, the Model updates the class record; if a conflict is found, it returns a descriptive conflict error instead.</li>
-<li>The controller sends the result back to the View. On success, it also triggers <code>NotificationController</code> to notify affected students.</li>
-<li>Students of the batch see the class marked <strong>"Rescheduled"</strong> on their dashboard, and the teacher sees the confirmation with the new room/time.</li>
-</ul>
-<h2>6 Advantages of Using MVC in SmartDepartment</h2>
-<ul>
-<li><strong>Separation of Concerns:</strong> User interface, business rules (e.g., conflict detection, promotion rules), and data management are kept independent.</li>
-<li><strong>Maintainability:</strong> Changes to one component — such as adjusting the CT marks validation range — have minimal impact on the others.</li>
-<li><strong>Reusability:</strong> The room/teacher/batch conflict-detection logic in the Model is reused across <code>RoutineController</code>, <code>ClassController</code>, <code>CTController</code>, and <code>ExamController</code>, rather than being duplicated per feature.</li>
-<li><strong>Scalability:</strong> New features — such as future SSO integration or multi-department support (NFR-24) — can be added without restructuring the existing architecture.</li>
-<li><strong>Testability:</strong> Controllers and models can be unit- and integration-tested independently of the UI, supporting the ≥80% coverage target for critical business logic (NFR-29).</li>
-<li><strong>Security Consistency:</strong> Centralizing JWT verification (<code>authMiddleware</code>, <code>roleMiddleware</code>) ensures access control is enforced uniformly across all API endpoints (NFR-07).</li>
-<li><strong>Parallel Development:</strong> Frontend (React/TypeScript) and backend (Express/Prisma) developers can work simultaneously on different components.</li>
-</ul></body></html>
+## 4. Component Mapping
+ 
+| MVC Part | Role in Smart Department |
+|---|---|
+| Model | Prisma models handling data rules and business logic (conflict detection, promotion, audit logging) |
+| View | React + TypeScript dashboards for Students, CRs, Teachers, Admins |
+| Controller | Express controllers doing JWT auth, and request handling |
+ 
+## 5. Example: Rescheduling a Class
+ 
+1. Teacher picks a class and a new date/time/room (**View**).
+2. `ClassController` checks the teacher owns that class (**Controller**).
+3. Controller passes the request to the `ClassSchedule` **Model**.
+4. Model checks for room, teacher, and batch conflicts.
+5. No conflict → class updates, and `NotificationController` alerts affected students.
+6. Conflict found → a descriptive error is returned instead.
+## 6. Benefits
+ 
+- **Separation of concerns** — UI, business rules, and data stay independent
+- **Reusable conflict logic** — shared across Routine, Class, CT, and Exam controllers instead of duplicated
+- **Easier testing** — Controllers/Models can be tested without the UI (supports the 80% coverage target)
+- **Consistent security** — JWT enforced centrally in middleware
+- **Room to grow** — future features (e.g., multi-department support) fit in without restructuring
+- **Parallel work** — frontend and backend teams can build independently
