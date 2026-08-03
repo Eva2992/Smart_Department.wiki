@@ -8,31 +8,30 @@
 
 **TypeDoc** is the industry-standard documentation generator for TypeScript. Unlike traditional JSDoc generators that merely read comments and guess type interfaces, TypeDoc integrates directly with the official TypeScript compiler (`tsc`). 
 
-By analyzing the actual AST (Abstract Syntax Tree), TypeDoc extracts exact types, function signatures, interfaces, and inheritance hierarchies, merging them with your JSDoc comments to generate a professional, interactive API documentation website.
+By analyzing the actual AST (Abstract Syntax Tree), TypeDoc extracts exact types, function signatures, interfaces, and inheritance hierarchies, merging them with JSDoc comments to generate a professional, interactive API documentation website.
 
 ### Key Capabilities
-*   **Direct Compiler Integration**: Uses TypeScript's compiler to ensure types in docs are always perfectly synchronized with the source code.
+*   **Direct Compiler Integration**: Uses TypeScript's compiler to ensure types in docs are synchronized with the source code.
 *   **Built-in Client-Side Search**: Generates a fast, search-indexed site out of the box.
-*   **Zero Type Duplication**: No need to write type annotations inside JSDoc comments (e.g. `@param {string} name`). TypeDoc extracts them from TypeScript itself.
-*   **Flexible Outputs**: Exports to clean HTML pages or raw JSON data.
+*   **Zero Type Duplication**: No need to write type annotations inside JSDoc comments. TypeDoc extracts them from TypeScript.
+*   **Flexible Outputs**: Exports to HTML pages or JSON data.
 
 ---
 
 ## Installation
 
 ### Prerequisites
-Before installing TypeDoc, make sure you have:
 *   [Node.js](https://nodejs.org/) (v16 or higher recommended)
-*   [TypeScript](https://www.typescriptlang.org/) installed in your project
+*   [TypeScript](https://www.typescriptlang.org/) installed in the project
 
 ### Installation Command
-Install TypeDoc as a development dependency in your project:
+Install TypeDoc as a development dependency:
 
 ```bash
 npm install typedoc --save-dev
 ```
 
-You can verify the installation by checking the version:
+Verify the installation by checking the version:
 ```bash
 npx typedoc --version
 ```
@@ -45,48 +44,43 @@ TypeDoc is highly flexible and can be customized via the command line or configu
 
 ### 1. Defining Entry Points
 
-TypeDoc requires one or more entry points to parse your TypeScript files.
+TypeDoc requires one or more entry points to parse TypeScript files.
 
 #### Single Entry Point
-If your library has a single export entry point (like `src/index.ts`):
+For a single export entry point (like `src/index.ts`):
 ```bash
 npx typedoc --entryPoints src/index.ts
 ```
 
 #### Multiple Entry Points
-If you want to document multiple distinct modules or entry files:
+For multiple distinct modules or entry files:
 ```bash
 npx typedoc --entryPoints src/index.ts --entryPoints src/utils.ts
 ```
 
-#### Glob Pattern (Multiple files under a directory)
-```bash
-npx typedoc --entryPoints "src/**/*.ts"
-```
-
 ### 2. Configuration (`typedoc.json`)
 
-To avoid long command-line commands, create a `typedoc.json` file in the root of your project:
+To avoid long command-line commands, create a `typedoc.json` file in the project root:
 
 ```json
 {
+  "$schema": "https://typedoc.org/schema.json",
   "entryPoints": ["src/index.ts"],
   "out": "docs",
-  "tsconfig": "tsconfig.json",
-  "excludePrivate": false,
-  "excludeProtected": false,
-  "cleanOutputDir": true
+  "name": "My Project Name"
 }
 ```
 
+If multiple entry points, fill in the array.
+
 ### 3. How to Build/Generate Documentation
 
-You can generate the documentation by running:
+Generate the documentation by running:
 ```bash
 npx typedoc
 ```
 
-For convenience, add a documentation script to your `package.json`:
+For convenience, add a documentation script to `package.json`:
 ```json
 {
   "scripts": {
@@ -94,37 +88,14 @@ For convenience, add a documentation script to your `package.json`:
   }
 }
 ```
-Now, you can build the documentation anytime with:
+Build the documentation with:
 ```bash
 npm run build:docs
 ```
 
-### 4. Watch Mode (Live Rebuild)
-
-For a fast development feedback loop, you can run TypeDoc in watch mode. This will automatically rebuild the documentation website every time you save changes to your TypeScript source files or JSDoc comments.
-
-Run the watch command:
-```bash
-npx typedoc --watch
-```
-
-Or add it to your `package.json` scripts:
-```json
-{
-  "scripts": {
-    "build:docs": "typedoc",
-    "watch:docs": "typedoc --watch"
-  }
-}
-```
-Run it via:
-```bash
-npm run watch:docs
-```
-
-### 5. Viewing the Output
-Once the documentation builds successfully, it will create a directory (default: `docs/`). 
-*   Simply open the `docs/index.html` file in any web browser to view the generated site.
+### 4. Viewing the Output
+Once the documentation builds successfully, it creates a directory (default: `docs/`). 
+*   Open the `docs/index.html` file in a web browser to view the generated site.
 *   Alternatively, run a local development server to view it:
     ```bash
     npx serve docs
@@ -139,7 +110,7 @@ TypeDoc reads JSDoc-style comments (which start with `/**` and end with `*/`).
 > [!NOTE]
 > Standard comments starting with `//` or `/*` are ignored by TypeDoc.
 
-Below are structured TypeScript examples showing how to document the specific language constructs and JSDoc tags we use in our project.
+Below are structured TypeScript examples showing how to document specific language constructs and JSDoc tags.
 
 ### 1. Functions & Parameters (`@param`, `@returns`, `@throws`, `@example`)
 Use `@param` for inputs, `@returns` (or `@return`) for the output, `@throws` (or `@exception`) for expected errors, and `@example` to demonstrate usage.
@@ -184,7 +155,7 @@ export async function fetchUsersByRole(role: string): Promise<User[]> {
 ```
 
 ### 3. Callback Functions
-You can document callback parameters by detailing their parameters inline inside the callback description.
+Callback parameters can be documented by detailing their parameters inline inside the callback description.
 
 ```typescript
 /**
@@ -207,7 +178,7 @@ export function processList(
 ```
 
 ### 4. Interfaces
-Interfaces define the shape of an object. You document the interface itself and each of its properties.
+Interfaces define the shape of an object. Document the interface itself and each of its properties.
 
 ```typescript
 /**
@@ -227,6 +198,8 @@ export interface DatabaseConfig {
 
 ### 5. Classes & Visibility (`public`, `private`, `protected`, `abstract`)
 TypeDoc natively understands TypeScript's visibility modifiers (`public`, `private`, `protected`) and `abstract` classes.
+
+#### Abstract Class Example
 
 ```typescript
 /**
@@ -253,20 +226,18 @@ export abstract class BaseService {
 }
 ```
 
-### 6. Overloads & Overrides (`@override`)
-*   **Overloads**: Write JSDoc comments above each overload signature. TypeDoc will group them into a single page and present them clearly.
-*   **Overrides**: Use the `@override` tag to explicitly document that a subclass method is overriding a base method.
+#### Normal Class Example
 
 ```typescript
 /**
  * Service implementation for database operations.
  */
-export class DatabaseService extends BaseService {
+export class DatabaseService {
     /**
      * Private cache storage for fast lookup.
      * @private
      */
-    private cache: Map<string, any> = new Map();
+    private cacheName: string = "db_cache";
 
     /**
      * Public flag indicating active service.
@@ -275,32 +246,14 @@ export class DatabaseService extends BaseService {
 
     /**
      * Connects to the database server.
-     * @override
      */
     public async connect(): Promise<void> {
-        console.log(`Connected: ${this.serviceId}`);
-    }
-
-    /**
-     * Retrieves a configuration setting by name.
-     * @overload
-     */
-    public getConfig(name: string): string;
-    /**
-     * Retrieves a configuration setting with a default value.
-     * @overload
-     */
-    public getConfig(name: string, defaultValue: string): string;
-    /**
-     * Main implementation of getConfig.
-     */
-    public getConfig(name: string, defaultValue?: string): string {
-        return this.cache.get(name) || defaultValue || "";
+        console.log("Connected");
     }
 }
 ```
 
-### 7. Objects (Type Aliases)
+### 6. Objects (Type Aliases)
 Document object types or type aliases to explain the properties of key-value structures.
 
 ```typescript
@@ -315,7 +268,7 @@ export type LocationCoordinate = {
 };
 ```
 
-### 8. Enums
+### 7. Enums
 Document enums and each of their individual members.
 
 ```typescript
@@ -332,35 +285,12 @@ export enum UserPermission {
 }
 ```
 
-### 9. Imports and Modules
-Use the `@module` tag to categorize code files, and document how other types or variables are imported or exported.
-
-```typescript
-/**
- * @module UserManagement
- * 
- * Provides utility functions for managing user workflows.
- */
-
-import { User } from "./models";
-
-/**
- * Validates a user record configuration.
- * 
- * @param user - The imported User object.
- * @returns True if valid.
- */
-export function validateUser(user: User): boolean {
-    return user && typeof user.id === "string";
-}
-```
-
-### 10. Additional Important Tags
+### 8. Additional Important Tags
 
 To enrich your documentation and improve readability, TypeDoc supports several other standard block and inline tags:
 
 #### A. `@example`
-Use `@example` to provide functional code snippets. You can add multiple example blocks under a single symbol.
+Use `@example` to provide functional code snippets. Multiple example blocks can be added under a single symbol.
 ```typescript
 /**
  * Greets a user by name.
@@ -376,58 +306,18 @@ export function greet(name: string): string {
 }
 ```
 
-#### B. `@deprecated`
-Marks a symbol as deprecated, highlighting it visually with a warning banner. It is best practice to suggest an alternative.
-```typescript
-/**
- * Old connection method.
- * 
- * @deprecated Use {@link DatabaseService.connect} instead. Will be removed in v2.0.0.
- */
-export function oldConnect(): void {
-    // legacy code
-}
-```
-
-#### C. `{@link}` (Inline Link)
+#### B. `{@link}` (Inline Link)
 Creates inline hyperlinks referencing other classes, methods, or external URLs:
 *   Link to a class/symbol: `{@link DatabaseService}`
 *   Link to a method: `{@link DatabaseService.connect}`
 *   Link with custom display text: `{@link DatabaseService | DB Service}`
 *   Link to a URL: `{@link https://typedoc.org TypeDoc Official Website}`
 
-#### D. `@remarks`
-Splits descriptions. Text before `@remarks` acts as a short summary (shown in summaries/lists), while detailed text goes after it.
-```typescript
-/**
- * Authenticates a user session.
- * 
- * @remarks
- * This function validates HTTP session cookies, verifies active tokens in Redis, 
- * and refreshes the session expiration timestamp in the background.
- */
-export function authenticate(): boolean {
-    return true;
-}
-```
-
-#### E. `@defaultValue`
-Documents the default values of parameters or interface options.
-```typescript
-export interface AppSettings {
-    /**
-     * Application visual theme mode.
-     * @defaultValue `"dark"`
-     */
-    theme?: "light" | "dark";
-}
-```
-
 ---
 
 ## Output
 
-When you compile TypeDoc, the generated output in your `docs/` folder contains a complete website structure:
+When compiling TypeDoc, the generated output in the `docs/` folder contains a complete website structure:
 
 ```text
 docs/
@@ -462,8 +352,8 @@ docs/
 
 *   **Compilation Build Step Required**: Documentation must be regenerated on source code changes to keep it in sync.
 *   **Parsing Overhead**: On huge codebases, generating docs can take time since TypeDoc compiles the code using the TypeScript Compiler.
-*   **Strict Compiler Dependencies**: Code must be compiling cleanly. Any TypeScript compilation error in your code can halt or break the TypeDoc documentation build.
-*   **Private/Internal Visibility Limitation**: By default, it requires configuration tweaks (`"excludePrivate": false`) to document internal/private elements if your team needs to generate documentation for private internal helper functions.
+*   **Strict Compiler Dependencies**: Code must be compiling cleanly. Any TypeScript compilation error can halt or break the TypeDoc documentation build.
+*   **Private/Internal Visibility Limitation**: By default, requires configuration tweaks (`"excludePrivate": false`) when generating documentation for private internal helper functions.
 
 ---
 
