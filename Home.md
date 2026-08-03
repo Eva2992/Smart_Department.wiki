@@ -1,11 +1,11 @@
 <html><head></head><body><h1>🎓 JUCSE Scheduling and Routine Management</h1>
-<p>Welcome to the official wiki for <strong>JUCSE Scheduling and Routine Management</strong> — a web-based application built to automate and simplify course scheduling and routine management for the Department of Computer Science and Engineering, Jahangirnagar University.</p>
+<p>Welcome to the official wiki for <strong>Smart Department</strong> — a web-based application built to automate  the JUCSE Scheduling and Routine Management and simplify course scheduling and routine management for the Department of Computer Science and Engineering, Jahangirnagar University.</p>
 <hr>
-<h2>📌 Project Overview</h2>
+<h2> Project Overview</h2>
 <p>Managing class schedules, faculty assignments, and room allocations manually is time-consuming and error-prone. This project aims to solve that with a modern, efficient digital platform.</p>
 
 <hr>
-<h2>🎯 Goals</h2>
+<h2> Goals</h2>
 <ul>
 <li>Automate weekly class routine generation</li>
 <li>Manage faculty assignments and availability</li>
@@ -18,7 +18,7 @@
 <h2>Pdf: </h>
 <a href="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Meeting_Agenda_Summary_02.pdf">hello</a>
 
-<h2>👥 Team Members</h2>
+<h2>Team Members</h2>
 
 Name | ID
 
@@ -43,13 +43,13 @@ Name | ID
 <li><a href="https://claude.ai/chat/50897b80-1f15-4c0e-9301-c3432671903d#">Figma Design</a></li>
 </ul>
 <hr>
-<p><em>Last updated by the JUCSE Scheduling Team</em></p></body></html># 🎓 JUCSE Scheduling and Routine Management
+<p><em>Last updated by the JUCSE Scheduling Team</em></p></body></html>#  JUCSE Scheduling and Routine Management
 
 Welcome to the official wiki for **JUCSE Scheduling and Routine Management** — a web-based application built to automate and simplify course scheduling and routine management for the Department of Computer Science and Engineering, Jahangirnagar University.
 
 ---
 
-## 📌 Project Overview
+##  Project Overview
 
 Managing class schedules, faculty assignments, and room allocations manually is time-consuming and error-prone. This project aims to solve that with a modern, efficient digital platform.
 
@@ -61,7 +61,7 @@ Managing class schedules, faculty assignments, and room allocations manually is 
 
 ---
 
-## 🎯 Goals
+## Goals
 
 - Automate weekly class routine generation
 - Manage faculty assignments and availability
@@ -76,7 +76,7 @@ Managing class schedules, faculty assignments, and room allocations manually is 
 
 ---
 
-## 📂 Wiki Pages
+##  Wiki Pages
 
 | Page | Description |
 |------|-------------|
@@ -85,7 +85,7 @@ Managing class schedules, faculty assignments, and room allocations manually is 
 
 ---
 
-## 🔗 Resources
+##  Resources
 
 - [[GitHub Repository](https://claude.ai/chat/50897b80-1f15-4c0e-9301-c3432671903d#)](#) *(link your repo here)*
 - [[Project Board](https://claude.ai/chat/50897b80-1f15-4c0e-9301-c3432671903d#)](#)
