@@ -18,13 +18,6 @@ This means, for example, a UI change to the Admin dashboard won't touch the conf
 | **Microservices** | Overkill for a single-department system with a small development team. MVC already provides modular separation without the operational and deployment overhead. |
 | **Layered (N-tier) Only** | Separates application layers but does not clearly distinguish request handling from UI rendering like MVC's Controller. |
 
-### Why MVC Fits Smart Department
-
-- **Reusable Business Logic:** Conflict-detection logic (room, teacher, and batch scheduling) is shared across multiple modules (Routine, Class, CT, and Exam). MVC keeps this logic in a single **Model** layer, preventing code duplication.
-- **Parallel Development:** The separation between **React (View)** and **Express (Controller)** enables frontend and backend developers to work independently.
-- **Technology Compatibility:** MVC aligns naturally with the existing technology stack (**React + Express + Prisma**) without requiring additional infrastructure or architectural complexity.
-- **Scalability:** Simple and maintainable for a single-team academic project while allowing future expansion (such as supporting multiple departments) without requiring a complete architectural redesign.
-
 ## 2. MVC Architecture
  
 ```
