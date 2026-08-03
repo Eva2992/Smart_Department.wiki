@@ -1,4 +1,4 @@
-<html><head></head><body><h1 Smart Department </h1>
+<html><head></head><body><h1> Smart Department </h1>
 <p>Welcome to the official wiki for <strong>Smart Department</strong> — a web-based application built to automate  the JUCSE Scheduling and Routine Management and simplify course scheduling and routine management for the Department of Computer Science and Engineering, Jahangirnagar University.</p>
 <hr>
 <h2> Project Overview</h2>
