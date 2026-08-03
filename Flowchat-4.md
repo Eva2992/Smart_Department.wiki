@@ -1,1 +1,0 @@
-https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Result%20generation.png
