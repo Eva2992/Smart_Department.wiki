@@ -25,4 +25,4 @@ This page contains the **Software Requirements Specification (SRS)** document fo
 
 ---
 
-*Last updated by the JUCSE Scheduling Team*
+*Last updated by Jyoti Pal*
