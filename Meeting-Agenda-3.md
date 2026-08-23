@@ -8,11 +8,14 @@
 
 ## Team Members
 
-
-|---|---|
-| Fateema Binti Taher Eva | Nirob Mondal |
-| Aung Sing Marma | Jyoti Pal |
-| Md Al-Mizan Akhon | Nazmul Islam Jesan |
+| **Members** |
+|---|
+| Fateema Binti Taher Eva |
+| Aung Sing Marma |
+| Md Al-Mizan Akhon |
+| Nirob Mondal |
+| Jyoti Pal |
+| Nazmul Islam Jesan |
 
 ## Meeting Objective
 
