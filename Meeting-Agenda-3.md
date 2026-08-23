@@ -8,7 +8,7 @@
 
 ## Team Members
 
-| **Team 1** | **Team 2** |
+
 |---|---|
 | Fateema Binti Taher Eva | Nirob Mondal |
 | Aung Sing Marma | Jyoti Pal |
