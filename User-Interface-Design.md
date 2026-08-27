@@ -6,7 +6,7 @@ The following figures illustrate the major user interface screens of the Smart C
 
 ## 1. Login / Registration Page
 
-![Login / Registration](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources2/UI_Design_pages/Login_Reg_Page.png)
+![Login / Registration](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources/UI_Design_pages/Login_Reg_Page.png)
 
 **Figure 1.** Login and Registration Interface.
 
@@ -14,7 +14,7 @@ The following figures illustrate the major user interface screens of the Smart C
 
 ## 2. Student Dashboard
 
-![Student Dashboard](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources2/UI_Design_pages/Student_dashboard.png)
+![Student Dashboard](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources/UI_Design_pages/Student_dashboard.png)
 
 **Figure 2.** Student Dashboard Interface.
 
@@ -22,7 +22,7 @@ The following figures illustrate the major user interface screens of the Smart C
 
 ## 3. Teacher Dashboard
 
-![Teacher Dashboard](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources2/UI_Design_pages/Teacher_Dashboard.png)
+![Teacher Dashboard](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources/UI_Design_pages/Teacher_Dashboard.png)
 
 **Figure 3.** Teacher Dashboard Interface.
 
@@ -30,38 +30,38 @@ The following figures illustrate the major user interface screens of the Smart C
 
 ## 4. Admin Dashboard
 
-![Admin Dashboard](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources2/UI_Design_pages/Admin_DashBoard.png)
+![Admin Dashboard](https://raw.githubusercontent.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/main/resources/UI_Design_pages/Admin_DashBoard.png)
 
 **Figure 4.** Admin Dashboard Interface.
 
 
 ### 5. Class Update & Reschedule Management
 This interface allows teachers to manage their scheduled routines, cancel classes, or request quick reschedules.
-![Class Update Schedule UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/class%20Update%20schedule%20UI.png)
+![Class Update Schedule UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/class%20Update%20schedule%20UI.png)
 
 ---
 
 ### 6. CT & Lab Test Scheduling
 A dedicated view for scheduling Class Tests and Lab Tests with built-in conflict detection for room and teacher availability.
-![CT & Lab Scheduling UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/ct-lab-scheduling%20UI%20.png)
+![CT & Lab Scheduling UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/ct-lab-scheduling%20UI%20.png)
 
 ---
 
 ### 7. Final Exam Routine Management
 An administrative panel providing a weekly occupancy matrix of examination halls alongside granular controls for assigning invigilators and dates.
-![Final Exam Routine Management UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/final-exam-routine-management%20UI.png)
+![Final Exam Routine Management UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/final-exam-routine-management%20UI.png)
 
 ---
 
 ### 8. Holiday & Off-Day Management
 An admin-facing calendar view to globally declare university holidays and automatically calculate impacted class sessions.
-![Holiday & Off-Day Management UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/holiday-offday-management%20UI.png)
+![Holiday & Off-Day Management UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/holiday-offday-management%20UI.png)
 
 ---
 
 ### 9. Semester Results Generation
 A clean student-facing dashboard that illustrates cumulative GPA metrics, credit summaries, and semester course-wise mark breakups.
-![Result Generation UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/Result%20Generation%20UI.png)
+![Result Generation UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/Result%20Generation%20UI.png)
 
 ### 10. Batch & Semester Management
 An admin-facing control panel displaying the full lifecycle of every
@@ -74,7 +74,7 @@ progression from Semester 1 through to its final semester, with a
 create-new-semester form allowing the admin to set program, semester
 number, batch, and start/end dates before activation.
 
-![Batch & Semester Management UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/batch%20and%20semester%20management.png)
+![Batch & Semester Management UI](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/batch%20and%20semester%20management.png)
 
 **Figure 10.** Batch and Semester Management Interface.
 
@@ -91,8 +91,8 @@ error reports, while a live room availability panel shows which rooms
 are free or booked for the selected day. Accepted and rejected entry
 counts are shown in a stats row at the top.
 
-![Master Routine Upload UI 1](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/master%20routine%20upload%201.png)
-![Master Routine Upload UI 2] (https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/master%20routine%20upload%202.png)
+![Master Routine Upload UI 1](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/master%20routine%20upload%201.png)
+![Master Routine Upload UI 2] (https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/master%20routine%20upload%202.png)
 
 
 **Figure 11.** Master Routine Upload Interface.
@@ -110,8 +110,8 @@ schedule panel below the grid lists all classes for the current day
 with their status badges, while a recent updates feed shows the latest
 amendments including cancellations, reschedules, and CT notifications.
 
-![Class Routine View UI 1](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/class%20routine%20view%201.png)
-![Class Routine View UI 2](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/class%20routine%20view%202.png)
+![Class Routine View UI 1](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/class%20routine%20view%201.png)
+![Class Routine View UI 2](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/class%20routine%20view%202.png)
 
 **Figure 12.** Class Routine View Interface.
 
@@ -129,8 +129,8 @@ a pass or failure result with a preview of the exact entry to be
 created. On confirmation, the selected room is locked for that slot
 and all students of the batch are notified instantly.
 
-![CR Add Daily Class UI 1](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/cr%20add%20daily%20routine%201.png)
-![CR Add Daily Class UI 2] (https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/UI_Design_pages/cr%20add%20daily%20routine%202.png)
+![CR Add Daily Class UI 1](https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/cr%20add%20daily%20routine%201.png)
+![CR Add Daily Class UI 2] (https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/UI_Design_pages/cr%20add%20daily%20routine%202.png)
 
 **Figure 13.** CR Add Daily Class Interface.
 
