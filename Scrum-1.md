@@ -1,6 +1,6 @@
-# Meeting Agenda 3 — Sprint Planning
+# Scrum 1 — Sprint Planning
 
-| **Meeting** | Meeting Agenda 3 |
+| **Meeting** | Scrum 1 |
 |---|---|
 | **Date** | 23 August 2026 |
 | **Meeting Chair** |Md Al-Mizan Akhon|
