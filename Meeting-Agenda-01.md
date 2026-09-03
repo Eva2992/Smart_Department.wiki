@@ -1,17 +1,18 @@
-<html><head></head><body><h1>Meeting Agenda 1</h1>
+# Meeting Agenda 1
 
-<hr>
-<h2>Meeting Details</h2>
+---
 
-Field | Details
--- | --
-Meeting No. | 01
-Date | ( June 23, 2026)
-Time | ( 04:00 PM – 05:00 PM)
-Venue | (Google Meet )
+## Meeting Details
 
+| Field | Details |
+| --- | --- |
+| **Meeting No.** | 01 |
+| **Date** | June 23, 2026 |
+| **Time** | 04:00 PM – 05:00 PM |
+| **Venue** | Google Meet |
 
+---
 
-<hr>
-<h2>Agenda</h2>
-**[Click here to view the summary](https://github.com/Eva2992/Smart_Department/blob/main/resources/Meeting_Agenda/Meeting_Agenda_Summary_02.pdf)**</body></html>
+## Agenda
+
+📄 [Click here to view the Meeting Agenda Summary](https://github.com/Eva2992/Smart_Department/blob/main/resources/Meeting_Agenda/Meeting_Agenda_Summary_02.pdf)
