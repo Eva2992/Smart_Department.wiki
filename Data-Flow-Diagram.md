@@ -16,7 +16,7 @@ The entire system is represented as a single process interacting with all extern
 
 The system is decomposed into 6 major processes capturing overall data flow descriptions.
 
-[![Level 1 — Major Process Decomposition](https://raw.githubusercontent.com/Eva2992/Smart_Department/main/resources2/DFD_Diagrams/dfd_level_1.png)](https://github.com/Eva2992/Smart_Department/blob/main/resources2/DFD_Diagrams/dfd_level_1.png)
+[![Level 1 — Major Process Decomposition](https://raw.githubusercontent.com/Eva2992/Smart_Department/main/resources/DFD_Diagrams/dfd_level_1.png)](https://github.com/Eva2992/Smart_Department/blob/main/resources2/DFD_Diagrams/dfd_level_1.png)
 
 ---
 
