@@ -5,7 +5,7 @@
  
 <hr>
 
-<p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/login_flow.png" alt="Login Flowchart"></p>
+<p><img src="https://github.com/Eva2992/Smart_Department/blob/main/resources/diagrams/login_flow.png" alt="Login Flowchart"></p>
 
 
 ## Flowchart 2 
@@ -13,7 +13,7 @@
  
 <hr>
 
-<p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Final_Exam_schedule_Eva.png" alt="Final Exam Scheduling Flowchart"></p>
+<p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources/diagrams/Final_Exam_schedule_Eva.png" alt="Final Exam Scheduling Flowchart"></p>
 
 
 ## Flowchart 3
@@ -25,7 +25,7 @@
 
 ---
 
-<img src="https://raw.githubusercontent.com/Eva2992/Smart_Schedular/main/resources2/Class_Updtate_and_rescheduling_workflow.jpeg" alt="Class Update and Reschedule Workflow" width="700">
+<img src="https://raw.githubusercontent.com/Eva2992/Smart_Schedular/main/resources/diagrams/Class_Updtate_and_rescheduling_workflow.jpeg" alt="Class Update and Reschedule Workflow" width="700">
 
 <hr>
 
@@ -35,7 +35,7 @@
  
 <hr>
 
-<p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/forgot_password_flow_diagram.jpeg" alt="Forgot Password Flowchart"></p>
+<p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources/diagrams/forgot_password_flow_diagram.jpeg" alt="Forgot Password Flowchart"></p>
 
 
 ## Flowchart 5
@@ -43,7 +43,7 @@
 
 <hr>
 
-<p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Result%20generation.png" alt="Result Generation Flowchart"></p>
+<p><img src="https://github.com/Eva2992/Smart_Schedular/blob/main/resources/diagrams/Result%20generation.png" alt="Result Generation Flowchart"></p>
 
 
 ## Flowchart 6
@@ -51,4 +51,4 @@
 
 <hr>
 
-<p><img src="https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources2/Class_Routine_Management.jpeg"></p>
+<p><img src="https://github.com/Eva2992/JU-CSE-Smart-Schedular-and-Routine-Management/blob/main/resources/diagrams/Class_Routine_Management.jpeg"></p>
