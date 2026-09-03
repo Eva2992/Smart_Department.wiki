@@ -8,7 +8,7 @@ This page contains the **Software Requirements Specification (SRS)** document fo
 
 ## View / Download SRS Document
 
-**[Click here to view the SRS Document (PDF)](https://github.com/Eva2992/Smart_Schedular/blob/main/resources2/Smart_Department_SRS.pdf)**
+**[Click here to view the SRS Document (PDF)](https://github.com/Eva2992/Smart_Schedular/blob/main/resources/Smart_Department_SRS.pdf)**
 
 > You can view the PDF directly on GitHub or download it for offline reading.
 
