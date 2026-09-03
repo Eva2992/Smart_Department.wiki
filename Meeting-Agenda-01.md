@@ -14,4 +14,4 @@ Venue | (Google Meet )
 
 <hr>
 <h2>Agenda</h2>
-<p><img src="https://raw.githubusercontent.com/Eva2992/Smart_Schedular/main/resources2/meeting_01.png" alt="Meeting Agenda 01"></p></body></html>
+<p><a src="https://github.com/Eva2992/Smart_Department/blob/main/resources/Meeting_Agenda/Meeting_Agenda_Summary_02.pdf" alt="Meeting Agenda 01"></p></body></html>
